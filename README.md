@@ -1,2 +1,135 @@
 # EdgeForge
-Benchmark and compress ONNX classifiers with PyTorch and ONNX Runtime. Compare accuracy, file size and inference latency, explore changed predictions, and export a model that fits your device.
+
+**Which AI model fits on your device?** EdgeForge benchmarks ONNX classifiers on your hardware and selects the smallest, fastest or most accurate model that meets your limits.
+
+[Download the interactive demo](https://github.com/pratikeyyy/EdgeForge/raw/refs/heads/main/runs/digits/index.html) · [60-second walkthrough](docs/media/walkthrough.mp4) · [Beginner’s guide](docs/GUIDE.md) · [Experiment results](docs/STUDY.md)
+
+[![EdgeForge dashboard comparing 11 models under a validation accuracy budget](docs/media/dashboard.png)](docs/GUIDE.md)
+
+## Can a 199 KiB digit reader fit in 10 KiB?
+
+Yes, with a measurable trade-off. In the first experiment the original model recognized 354 of 360 handwritten digits. A 7.29 KiB model recognized 349. The fastest eligible alternative took more space. The dashboard lets you explore those choices and inspect every changed prediction.
+
+## See the result in 60 seconds
+
+Open [the recorded experiment](runs/digits/index.html) in a browser after extraction. All 11 digit models and the error explorer are embedded. No server or Python required. On GitHub, download the HTML file and open it in a browser. The Windows shortcut `Open-Demo.cmd` opens this page.
+
+1. Enter 10 KiB. The 7.29 KiB Compact INT8 model fits the one percentage point validation budget.
+2. Enter 5 KiB. No model fits and export switches off.
+3. Reset, then choose **Lowest p95**. The 50% pruned FP32 network wins on this machine.
+4. Reset and open **Error explorer**. Look at new errors and errors fixed separately.
+5. Download ONNX saves the current recommendation. Inside Model inspector, use Download this model for any candidate. The original files on disk stay unchanged.
+
+| Recorded CPU experiment | Result |
+|---|---|
+| Five seeds, 11 variants each | 55 model evaluations, 110,000 timed predictions |
+| Mean file reduction vs each run's teacher | 88.87% |
+| Mean test accuracy | 97.83% baseline and 97.28% selected |
+| Mean of per-run median latencies | 8.84 µs baseline and 9.17 µs selected |
+| Separate tiny classifier | Kept original 311-byte model |
+
+The default policy minimizes file size. It sometimes chooses a slower model. See [the experiment note](docs/STUDY.md), [engineering questions](docs/INTERVIEW.md) and [beginner’s guide](docs/GUIDE.md).
+
+## How it works
+
+```mermaid
+flowchart TD
+  A[Train the demo network] --> B[Prune or train smaller networks]
+  B --> C[Export ONNX models]
+  D[Import a classifier and labeled data] --> C
+  C --> E[Create precision variants]
+  E --> F[Measure accuracy, size and latency]
+  F --> G{Any model fits?}
+  G -->|Yes| H[Rank and export the winner]
+  G -->|No| I[Report the failed constraints]
+```
+
+The imported classifier path supports precision conversion. Structured pruning and distillation use the included trainable architecture. The original model always competes. In the [Wine experiment](runs/wine/comparison.csv), both quantized files grew, so EdgeForge kept the original.
+
+## Reproduce locally
+
+Tested on Linux x86-64 with Python 3.12. Windows users with Python 3.12 and the py launcher can double-click `Run-Windows.cmd` to create .venv, install CPU packages and run a new benchmark. First setup downloads PyTorch and supporting packages. This shortcut is separate from the offline report. For manual setup in PowerShell from the extracted project folder, run the following.
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+.\.venv\Scripts\python.exe -m pip install -e ".[cpu,demo,test]"
+.\.venv\Scripts\python.exe -m edgeforge doctor
+.\.venv\Scripts\python.exe -m edgeforge demo --out runs/local-01 --iterations 2000
+Start-Process .\runs\local-01\index.html
+```
+
+On Linux in a fresh shell use the following.
+
+```sh
+python3.12 -m venv .venv
+. .venv/bin/activate
+python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+python -m pip install -e ".[cpu,demo,test]"
+edgeforge doctor
+edgeforge demo --out runs/local-01 --iterations 2000
+python -m pytest -q
+python examples/predict.py
+python examples/study.py
+```
+
+The rest of the commands assume that your virtual environment is active. Use a new output folder for each experiment. EdgeForge refuses to overwrite directories.
+
+### Bring a model
+
+Use trusted single-file ONNX classifiers. One float32 input with batch size 1 support, one finite [1, C] score output for C ≥ 2. Supply preprocessed float32 arrays x_val and x_test with sample axis first, plus 1D integer arrays y_val and y_test with zero-based labels, in a NumPy .npz archive. Add x_cal from a separate training split to enable static INT8. Never calibrate on holdout rows. No pickle loading. Keep sensitive datasets and result files private.
+
+```sh
+python examples/wine.py
+edgeforge inspect wine-input/wine.onnx
+edgeforge optimize --model wine-input/wine.onnx --data wine-input/data.npz --out runs/local-wine
+edgeforge demo --out runs/local-speed --objective speed --drop 1 --max-kib 100 --max-us 30
+```
+
+The independent wine example uses standardized inputs. Retain preprocessing.npz when deploying. For inference on digits flatten the 8 × 8 image row by row, divide the original 0–16 values by 16, and use argmax over logits. See examples/predict.py.
+
+### SDK and API
+
+```python
+from edgeforge.engine import run
+from edgeforge.policy import select
+
+report = run("runs/local-sdk", objective="size", drop=1.0, max_kib=10)
+print(report["winner"])
+print(select(report["rows"], objective="speed", max_us=15))
+```
+
+Run `edgeforge serve --root runs` to serve completed experiments on 127.0.0.1 port 8765. Open [the API documentation](http://127.0.0.1:8765/docs) for interactive calls. The API is read-only. New training runs are launched through the CLI or Python. Folder names for the API use letters, digits, underscores and hyphens.
+
+| HTTP GET | Purpose |
+|---|---|
+| /api/runs | List completed reports |
+| /lab/digits/ | View the main benchmark |
+| /api/runs/digits | Fetch metrics and environment |
+| /api/runs/digits/select?objective=size&drop=1&max_kib=10 | Return the selected ID and download route |
+| /lab/digits/models/small-int8.onnx | Download one model |
+
+### Project map
+
+| Module | Responsibility |
+|---|---|
+| training.py | PyTorch training, structured channel removal, distillation and export parity |
+| engine.py | ONNX inspection, conversion, benchmarking orchestration and evidence files |
+| measure.py | Isolated inference, sampled host RSS, predictions and latency samples |
+| policy.py | Budget checks, deterministic selection and Pareto frontier |
+| render.py and lab.html | Offline report with a browser implementation of the selection rule |
+| server.py | Optional FastAPI service over completed runs |
+
+Each experiment stores report.json, comparison.csv, per-model timing and prediction logs, individual ONNX graphs, and selected.onnx when a feasible candidate exists. The browser is a replay of these measurements. It cannot profile your device until you run the Python benchmark there. Custom HTML reports link to their neighboring models folder. Move the whole folder together.
+
+### Hardware options and limits
+
+- CPU mode tries dynamic per-channel INT8 on MatMul/Gemm and calibration-based static INT8 when x_cal is provided. A graph without supported operators may retain only the original. Unsupported conversions appear in the Method tab.
+- For CUDA, use a separate environment with compatible GPU drivers, CUDA and cuDNN. Install PyTorch for training, then `python -m pip install -e ".[cuda,demo]"`. Check `edgeforge doctor` and run `edgeforge demo --device cuda --out runs/local-gpu`. This experimental path compares original and FP16 inference with CPU fallback disabled. The training code runs on CPU. No CUDA result is claimed.
+- Disk size, sampled host process RSS and GPU VRAM are different measures. This version has no VRAM budget, TensorRT engine or mobile runtime. It supports structured pruning and distillation on the included trainable architecture only. Imported graphs use precision conversion.
+- Demo training uses PyTorch. Some ONNX Runtime releases may also load PyTorch during quantization. Use the full documented environment for conversions.
+- Optional container build with `docker build -t edgeforge-lab .` and `docker run --rm -v "$PWD/runs:/outputs" edgeforge-lab demo --out /outputs/local-docker` in a POSIX shell. The image builds the CLI. Docker, Windows, hosted CI and GPU paths were not run in the reference environment.
+
+### Data and attribution
+
+Digits are from E. Alpaydin and C. Kaynak (1998), [Optical Recognition of Handwritten Digits](https://doi.org/10.24432/C50P49), UCI Machine Learning Repository, via sklearn.datasets.load_digits. The error explorer renders color-mapped examples from the scikit-learn subset. The secondary example uses [Wine](https://archive.ics.uci.edu/dataset/109/wine), via sklearn.datasets.load_wine. UCI data is credited under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Model benchmarks are local experimental results.

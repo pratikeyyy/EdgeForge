@@ -1,0 +1,6 @@
+.venv*
+runs
+wine-input
+__pycache__
+.git
+*.egg-info

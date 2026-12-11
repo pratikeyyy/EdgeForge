@@ -1,0 +1,10 @@
+EDGEFORGE   /   0.1.0
+
+1. Open runs/digits/index.html in a browser. This works offline.
+2. Try a 10 KiB file budget, then 5 KiB. Click Reset and choose Lowest p95.
+3. Reset and open Error explorer to see the digits the model got wrong.
+4. See docs/GUIDE.md for the full explanation and docs/STUDY.md for results.
+5. README.md includes fresh runs, custom ONNX input and API commands.
+   On Windows with Python 3.12, Run-Windows.cmd sets up a CPU experiment.
+6. The recorded reference model is runs/digits/selected.onnx.
+   New results go in their own folder. Use a different name for each run.

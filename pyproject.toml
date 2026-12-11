@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "edgeforge-lab"
+version = "0.1.0"
+description = "Budget-constrained optimization and evaluation for ONNX classifiers"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "numpy>=1.26,<3", "onnx>=1.17,<2", "psutil>=5.9,<8",
+  "fastapi>=0.115,<1", "uvicorn>=0.30,<1",
+]
+[project.optional-dependencies]
+cpu = ["onnxruntime>=1.20,<2"]
+cuda = ["onnxruntime-gpu>=1.20,<2"]
+demo = ["scikit-learn>=1.5,<2","torch>=2.5,<3"]
+test = ["pytest>=8,<10","httpx>=0.27,<1"]
+[project.scripts]
+edgeforge = "edgeforge.__main__:main"
+[tool.setuptools]
+packages = ["edgeforge"]
+[tool.setuptools.package-data]
+edgeforge = ["lab.html"]
+[tool.ruff]
+line-length = 100
+[tool.ruff.lint]
+select = ["E4","E7","E9","F","I"]
