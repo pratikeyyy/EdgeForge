@@ -1,0 +1,126 @@
+{
+  "meta": {
+    "dataset": "Custom classifier",
+    "data_sha256": "174ab870152899ff2dd5884201a662aa36ace346e59aeb0539ed4cade33b5ff1",
+    "seed": 42,
+    "val_n": 36,
+    "test_n": 36,
+    "device": "cpu",
+    "threads": 1,
+    "iterations": 1000,
+    "cal_n": 106,
+    "hardware": {
+      "cpu": "AMD EPYC 9V74 80-Core Processor",
+      "gpu": null,
+      "cores": 9,
+      "ram_gib": 9.73,
+      "os": "Linux",
+      "python": "3.12.16",
+      "onnx": "1.23.2",
+      "runtime": "1.32.0",
+      "numpy": "2.3.5",
+      "providers": [
+        "AzureExecutionProvider",
+        "CPUExecutionProvider"
+      ]
+    },
+    "timestamp": "2026-12-11T09:36:06.944844+00:00"
+  },
+  "rows": [
+    {
+      "id": "baseline",
+      "bytes": 311,
+      "sha256": "6271d8c967db5e7b7a3241dc6a781351602241ca8d5f403f3af6e324b197dbd7",
+      "graph": {
+        "shape": [
+          null,
+          13
+        ],
+        "input": "x",
+        "operators": {
+          "MatMul": 1,
+          "Add": 1
+        },
+        "constants": 42
+      },
+      "val": 100.0,
+      "val_correct": 36,
+      "test": 97.22222222222221,
+      "test_correct": 35,
+      "p50": 3.9755000000000003,
+      "p95": 8.813,
+      "rss_mib": 52.79296875,
+      "delta_mib": 10.265625,
+      "provider": "CPUExecutionProvider"
+    },
+    {
+      "id": "baseline-int8",
+      "bytes": 762,
+      "sha256": "8bee5e693e1563dd612aa9f83f06949fd60eeacdca7b584d7c7d3d81bb2a4404",
+      "graph": {
+        "shape": [
+          null,
+          13
+        ],
+        "input": "x",
+        "operators": {
+          "DynamicQuantizeLinear": 1,
+          "Mul": 2,
+          "MatMulInteger": 1,
+          "Cast": 1,
+          "Add": 1
+        },
+        "constants": 48
+      },
+      "val": 100.0,
+      "val_correct": 36,
+      "test": 97.22222222222221,
+      "test_correct": 35,
+      "p50": 4.797,
+      "p95": 5.458,
+      "rss_mib": 52.9375,
+      "delta_mib": 10.2734375,
+      "provider": "CPUExecutionProvider"
+    },
+    {
+      "id": "baseline-static",
+      "bytes": 1455,
+      "sha256": "7bce1a41187a4b567c9cb81b9a61b1b3f8c21e8d1b61aab860b366db0a59679d",
+      "graph": {
+        "shape": [
+          null,
+          13
+        ],
+        "input": "x",
+        "operators": {
+          "DequantizeLinear": 5,
+          "QuantizeLinear": 3,
+          "MatMul": 1,
+          "Add": 1
+        },
+        "constants": 56
+      },
+      "val": 100.0,
+      "val_correct": 36,
+      "test": 97.22222222222221,
+      "test_correct": 35,
+      "p50": 5.809,
+      "p95": 6.83145,
+      "rss_mib": 53.42578125,
+      "delta_mib": 10.890625,
+      "provider": "CPUExecutionProvider"
+    }
+  ],
+  "policy": {
+    "objective": "size",
+    "drop": 1.0,
+    "max_kib": null,
+    "max_us": null
+  },
+  "winner": "baseline",
+  "frontier": [
+    "baseline",
+    "baseline-int8"
+  ],
+  "errors": []
+}

@@ -1,0 +1,1278 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>EdgeForge • Optimization lab</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        color: #162337;
+        background: #f3f6fa;
+        font:
+          14px/1.5 "Segoe UI",
+          Arial,
+          sans-serif;
+        --blue: #3455df;
+        --line: #e2e8f0;
+        --muted: #56677e;
+      }
+      button,
+      input,
+      select {
+        font: inherit;
+        color: inherit;
+      }
+      button,
+      select,
+      a {
+        cursor: pointer;
+      }
+      button,
+      select {
+        border: 1px solid #d8e0ec;
+        background: white;
+        border-radius: 8px;
+        padding: 9px 14px;
+        font-weight: 600;
+      }
+      button:hover,
+      select:hover {
+        border-color: var(--blue);
+        color: var(--blue);
+      }
+      button:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+      a {
+        color: var(--blue);
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-size: clamp(25px, 3vw, 34px);
+        line-height: 1.2;
+        letter-spacing: -1.25px;
+      }
+      h2 {
+        font-size: 17px;
+        letter-spacing: -0.45px;
+      }
+      h3 {
+        font-size: 14px;
+      }
+      p,
+      small,
+      .sub {
+        color: var(--muted);
+      }
+      small {
+        font-size: 12px;
+      }
+      header {
+        background: white;
+        border-bottom: 1px solid var(--line);
+      }
+      .wrap {
+        max-width: 1280px;
+        margin: auto;
+        padding: 0 38px;
+      }
+      .row,
+      .between,
+      .brand,
+      nav,
+      .device {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .between {
+        justify-content: space-between;
+      }
+      .brand {
+        font-size: 21px;
+        font-weight: 750;
+        letter-spacing: -0.8px;
+        gap: 9px;
+      }
+      nav {
+        margin-right: auto;
+        margin-left: 34px;
+        gap: 24px;
+      }
+      nav button,
+      .link {
+        border: none;
+        background: none;
+        padding: 0;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      nav button {
+        height: 70px;
+        border-radius: 0;
+        border-bottom: 3px solid transparent;
+        padding-top: 3px;
+      }
+      nav .on {
+        border-color: var(--blue);
+        color: var(--blue);
+      }
+      .device {
+        gap: 7px;
+        font-size: 12px;
+        font-weight: 600;
+        color: #35465e;
+      }
+      .dot {
+        width: 7px;
+        height: 7px;
+        display: inline-block;
+        border-radius: 50%;
+        background: #11a584;
+      }
+      .title {
+        margin: 30px 0 23px;
+      }
+      .title p {
+        margin-top: 6px;
+        font-size: 13px;
+      }
+      .btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        font-size: 13px;
+        padding: 10px 15px;
+      }
+      .primary {
+        color: white;
+        background: var(--blue);
+        border-color: var(--blue);
+      }
+      .primary:hover {
+        background: #2944c7;
+        color: white;
+      }
+      .card {
+        border: 1px solid #dfe5ef;
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 2px 4px #15366804;
+        overflow: hidden;
+      }
+      .summary {
+        display: grid;
+        grid-template-columns: 1.7fr 1fr 1fr 1fr;
+        margin-bottom: 20px;
+      }
+      .hero {
+        position: relative;
+        overflow: hidden;
+        isolation: isolate;
+        background: linear-gradient(115deg, #101e47 15%, #213988 100%);
+        color: white;
+        padding: 25px 24px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+      .hero h2 {
+        font-size: 23px;
+        margin: 12px 0 5px;
+        letter-spacing: -0.7px;
+      }
+      .hero p {
+        color: #d0dcff;
+        font-size: 12px;
+      }
+      .label {
+        font-size: 10.5px;
+        letter-spacing: 1.3px;
+        text-transform: uppercase;
+        font-weight: bold;
+        color: #65748b;
+      }
+      .hero .label {
+        color: #74edd4;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .hero .dot {
+        background: #65f4c6;
+        box-shadow: 0 0 10px #3cebb5;
+      }
+      .hero svg {
+        position: absolute;
+        width: 41%;
+        right: 0%;
+        top: 54%;
+        transform: translateY(-50%);
+        z-index: -1;
+      }
+      .metric {
+        padding: 25px 21px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 6px;
+        border-left: 1px solid var(--line);
+      }
+      .metric strong {
+        font-size: 29px;
+        letter-spacing: -1px;
+        font-weight: 650;
+        font-variant-numeric: tabular-nums;
+      }
+      .metric strong small {
+        font-size: 15px;
+        letter-spacing: 0;
+        font-weight: 500;
+      }
+      .metric p {
+        font-size: 12px;
+      }
+      .metric b {
+        color: #087c69;
+        font-weight: 600;
+      }
+      .lab {
+        display: grid;
+        grid-template-columns: 269px minmax(0, 1fr);
+        gap: 20px;
+        align-items: start;
+      }
+      .panel {
+        padding: 21px;
+      }
+      .panel label {
+        display: block;
+        font-weight: 600;
+        font-size: 13px;
+        margin: 24px 0 9px;
+      }
+      .panel select {
+        width: 100%;
+        font-size: 13px;
+        font-weight: 500;
+      }
+      .link {
+        color: var(--blue);
+        font-size: 12px;
+      }
+      .panel p {
+        font-size: 12px;
+        margin: 8px 0 0;
+      }
+      .panel output {
+        float: right;
+        color: var(--blue);
+      }
+      input[type="range"] {
+        width: 100%;
+        accent-color: var(--blue);
+        margin: 8px 0 0;
+        height: 5px;
+      }
+      .field {
+        display: flex;
+        align-items: center;
+        border: 1px solid #d8e0ec;
+        border-radius: 8px;
+        padding: 9px 12px;
+        font-size: 13px;
+      }
+      .field input {
+        width: 100%;
+        min-width: 0;
+        border: none;
+        background: white;
+      }
+      .note {
+        background: #eff4ff;
+        border-radius: 9px;
+        color: #3c5390;
+        padding: 13px;
+        margin-top: 22px;
+        font-size: 12px;
+      }
+      .panel hr {
+        border: none;
+        border-top: 1px solid var(--line);
+        margin: 22px 0 0;
+      }
+      .topline {
+        padding: 18px 20px;
+      }
+      .topline select {
+        font-size: 12px;
+        padding: 7px 10px;
+        font-weight: 500;
+      }
+      .badge {
+        display: inline-block;
+        font-size: 11px;
+        letter-spacing: 0;
+        background: #eff3f8;
+        color: #586980;
+        padding: 3px 8px;
+        border-radius: 6px;
+        vertical-align: middle;
+        font-weight: 600;
+      }
+      .mint {
+        color: #08705b;
+        background: #dcf8ee;
+      }
+      .tag {
+        font-size: 10px;
+        font-weight: bold;
+        color: #47617f;
+        border: 1px solid #dae3ef;
+        padding: 2px 5px;
+        border-radius: 5px;
+        white-space: nowrap;
+      }
+      .scroll {
+        overflow-x: auto;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+        white-space: nowrap;
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+      }
+      th {
+        font-size: 11px;
+        background: #f7f9fc;
+        color: var(--muted);
+        font-weight: 600;
+      }
+      td,
+      th {
+        border-bottom: 1px solid #eaf0f6;
+        padding: 12px;
+      }
+      td:first-child,
+      th:first-child {
+        text-align: left;
+        padding-left: 21px;
+      }
+      td:last-child,
+      th:last-child {
+        padding-right: 20px;
+      }
+      tr:last-child td {
+        border: none;
+      }
+      td:first-child {
+        font-weight: 600;
+      }
+      tbody tr:hover {
+        background: #f7faff;
+      }
+      tbody tr.best {
+        background: #ecf3ff;
+        box-shadow: inset 3px 0 var(--blue);
+      }
+      .best td:first-child {
+        color: var(--blue);
+      }
+      .bar {
+        display: inline-block;
+        vertical-align: middle;
+        width: 60px;
+        height: 6px;
+        border-radius: 8px;
+        background: #e4eaf4;
+        overflow: hidden;
+        margin-right: 8px;
+      }
+      .bar i {
+        display: block;
+        background: #95a8d8;
+        height: 100%;
+        border-radius: 9px;
+      }
+      .best i {
+        background: var(--blue);
+      }
+      .num {
+        display: inline-block;
+        min-width: 44px;
+      }
+      .name {
+        font-size: 13px;
+        border: none;
+        padding: 0;
+        background: none;
+      }
+      .ok {
+        color: #11745d;
+        font-size: 12px;
+      }
+      .out {
+        color: #9a561a;
+        font-size: 12px;
+      }
+      .foot {
+        padding: 14px 20px;
+        font-size: 12px;
+        color: var(--muted);
+        border-top: 1px solid var(--line);
+      }
+      .article {
+        padding: 27px;
+        margin-bottom: 20px;
+      }
+      .article h2 {
+        font-size: 20px;
+        margin-bottom: 10px;
+      }
+      .article h3 {
+        margin: 18px 0 4px;
+      }
+      .article p {
+        max-width: 780px;
+        line-height: 1.7;
+      }
+      .details {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+        margin: 0 0 18px;
+      }
+      .details .article {
+        margin: 0;
+      }
+      .details b {
+        overflow-wrap: anywhere;
+      }
+      .mono {
+        font: 12px/1.6 monospace;
+        overflow-wrap: anywhere;
+        color: #364463;
+      }
+      .tiles {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
+        gap: 12px;
+        margin-top: 20px;
+      }
+      .tile {
+        padding: 14px;
+        background: #f5f8fc;
+        border-radius: 10px;
+        text-align: center;
+      }
+      .tile canvas {
+        display: block;
+        width: 80px;
+        height: 80px;
+        image-rendering: pixelated;
+        margin: 0 auto 10px;
+        border-radius: 6px;
+      }
+      .tile p {
+        font-size: 12px;
+      }
+      footer {
+        color: #71819a;
+        margin: 20px 0 36px;
+        font-size: 12px;
+      }
+      .hide,
+      [hidden] {
+        display: none !important;
+      }
+      @media (max-width: 1030px) {
+        .wrap {
+          padding: 0 20px;
+        }
+        .summary {
+          grid-template-columns: 1.5fr 1fr 1fr 1fr;
+        }
+        .hero svg {
+          opacity: 0.5;
+        }
+        .metric {
+          padding: 20px 14px;
+        }
+        .lab {
+          grid-template-columns: 223px minmax(0, 1fr);
+          gap: 14px;
+        }
+        .bar {
+          display: none;
+        }
+        .panel {
+          padding: 16px;
+        }
+        .device {
+          display: none;
+        }
+        td,
+        th {
+          padding: 11px 8px;
+        }
+        .hero {
+          padding: 22px 16px;
+        }
+        .hero h2 {
+          font-size: 20px;
+        }
+      }
+      @media (max-width: 820px) {
+        .lab {
+          display: block;
+        }
+        .panel {
+          margin-bottom: 15px;
+        }
+        .controls {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 0 18px;
+        }
+        .panel hr {
+          display: none;
+        }
+        .panel label {
+          margin-top: 14px;
+        }
+        .note {
+          margin-top: 14px;
+        }
+        .summary {
+          grid-template-columns: repeat(3, 1fr);
+        }
+        .hero {
+          grid-column: 1/-1;
+        }
+        .hero svg {
+          width: 155px;
+          right: 2%;
+          opacity: 1;
+        }
+        .title {
+          align-items: start;
+          flex-wrap: wrap;
+          gap: 14px;
+        }
+        .details {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (max-width: 625px) {
+        .wrap {
+          padding: 0 13px;
+        }
+        header .wrap {
+          flex-wrap: wrap;
+          padding-top: 14px;
+          gap: 5px;
+        }
+        nav {
+          order: 3;
+          margin: 0;
+          width: 100%;
+          justify-content: space-between;
+          gap: 6px;
+        }
+        nav button {
+          height: 45px;
+          font-size: 12px;
+        }
+        .title {
+          margin: 20px 0 14px;
+        }
+        .title p {
+          font-size: 12px;
+        }
+        .metric {
+          padding: 15px 9px;
+        }
+        .metric strong {
+          font-size: 21px;
+        }
+        .metric strong small {
+          font-size: 11px;
+        }
+        .metric p {
+          font-size: 11px;
+        }
+        .label {
+          font-size: 9px;
+          letter-spacing: 0.5px;
+        }
+        .summary {
+          margin-bottom: 14px;
+        }
+        .hero {
+          padding: 18px;
+        }
+        .hero h2 {
+          margin: 7px 0 2px;
+        }
+        .hero svg {
+          width: 140px;
+          right: -7px;
+        }
+        .topline {
+          padding: 15px 12px;
+          flex-wrap: wrap;
+          gap: 6px;
+        }
+        .topline h2 {
+          font-size: 15px;
+        }
+        .panel label {
+          font-size: 12px;
+        }
+        .controls {
+          gap: 0 12px;
+        }
+        .btn {
+          font-size: 12px;
+          padding: 8px 12px;
+        }
+        .article {
+          padding: 18px;
+        }
+        footer {
+          flex-wrap: wrap;
+        }
+        .brand {
+          font-size: 19px;
+        }
+        .device {
+          display: flex;
+        }
+        .name {
+          font-size: 12px;
+        }
+        .field {
+          padding: 8px;
+        }
+        .panel select {
+          padding: 9px 5px;
+        }
+        .foot {
+          padding: 12px;
+        }
+        .scroll td:first-child,
+        .scroll th:first-child {
+          padding-left: 12px;
+        }
+        h1 {
+          letter-spacing: -0.6px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap between">
+        <div class="brand">
+          <svg
+            width="34"
+            height="34"
+            viewBox="0 0 34 34"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path d="M1 10 17 2 33 10 17 18Z" fill="#3758e4" />
+            <path d="M1 15 17 23 33 15V20L17 28 1 20Z" fill="#1e338d" />
+            <path
+              d="M1 24 17 32 33 24"
+              stroke="#5173ee"
+              stroke-width="3"
+            /></svg
+          >EdgeForge
+        </div>
+        <nav>
+          <button class="on" data-tab="bench">Benchmark</button
+          ><button data-tab="inspector">Model inspector</button
+          ><button data-tab="errors" id="errorTab">Error explorer</button
+          ><button data-tab="method">Method</button>
+        </nav>
+        <div class="device">
+          <span class="dot"></span><span id="device"></span>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="between title">
+        <div>
+          <h1>Optimization lab</h1>
+          <p id="subtitle"></p>
+        </div>
+        <div class="row">
+          <button class="btn" id="csv">
+            <svg
+              width="15"
+              height="15"
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+            >
+              <rect x="1" y="2" width="14" height="12" rx="2" />
+              <path d="M1 6H15M1 10H15M6 6V14" /></svg
+            >Export CSV</button
+          ><button class="primary btn" id="download">
+            <svg
+              width="16"
+              height="16"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+            >
+              <path d="M8 1V11M4 7L8 11 12 7M2 11V15H14V11" /></svg
+            >Download ONNX
+          </button>
+        </div>
+      </div>
+      <div class="card summary" aria-live="polite">
+        <div class="hero">
+          <div class="label">
+            <span class="dot"></span><span id="status">Recommended</span>
+          </div>
+          <h2 id="champ"></h2>
+          <p id="reason"></p>
+          <svg id="art" viewBox="0 0 200 170" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="a" x2="1" y2="1">
+                <stop stop-color="#516aff" />
+                <stop offset="1" stop-color="#1132ac" />
+              </linearGradient>
+              <linearGradient id="b" x2="1" y2="1">
+                <stop stop-color="#9feaff" />
+                <stop offset="1" stop-color="#3861fa" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="metric">
+          <span class="label">Model size</span><strong id="size"></strong>
+          <p id="saving"></p>
+        </div>
+        <div class="metric">
+          <span class="label">Test accuracy</span><strong id="acc"></strong>
+          <p id="correct"></p>
+        </div>
+        <div class="metric">
+          <span class="label">P95 latency</span><strong id="lat"></strong>
+          <p id="speed"></p>
+        </div>
+      </div>
+      <section id="bench" class="tab lab">
+        <aside class="panel card">
+          <div class="between">
+            <h2>Constraints</h2>
+            <button id="reset" class="link">Reset</button>
+          </div>
+          <div class="controls">
+            <div>
+              <label for="objective">Optimize for</label
+              ><select id="objective">
+                <option value="size">Smallest file</option>
+                <option value="speed">Lowest p95</option>
+                <option value="accuracy">Best accuracy</option>
+              </select>
+            </div>
+            <div>
+              <label for="drop">Max loss <output id="loss"></output></label
+              ><input id="drop" type="range" min="0" max="5" step=".1" />
+              <p id="threshold"></p>
+            </div>
+            <div>
+              <label for="kib">Size limit</label>
+              <div class="field">
+                <input
+                  type="number"
+                  id="kib"
+                  min="0"
+                  step="any"
+                  placeholder="Unlimited"
+                /><small>KiB</small>
+              </div>
+            </div>
+            <div>
+              <label for="us">P95 limit</label>
+              <div class="field">
+                <input
+                  type="number"
+                  id="us"
+                  min="0"
+                  step="any"
+                  placeholder="Unlimited"
+                /><small>µs</small>
+              </div>
+            </div>
+          </div>
+          <div class="note" id="note"></div>
+          <hr />
+          <p style="margin-top: 16px">
+            The selector uses validation accuracy. Test accuracy shows how the
+            choice performed on unseen samples.
+          </p>
+        </aside>
+        <div class="card">
+          <div class="between topline">
+            <h2>
+              Model comparison &nbsp;<span class="badge" id="total"></span>
+            </h2>
+            <select id="sort" aria-label="Sort candidates">
+              <option value="rank">Recommended first</option>
+              <option value="bytes">Smallest file</option>
+              <option value="val">Highest validation</option>
+              <option value="p95">Lowest p95</option>
+            </select>
+          </div>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Model</th>
+                  <th>Size · KiB</th>
+                  <th>Val. %</th>
+                  <th>Test %</th>
+                  <th>P95 · µs</th>
+                  <th>Budget</th>
+                </tr>
+              </thead>
+              <tbody id="table"></tbody>
+            </table>
+          </div>
+          <div class="foot">
+            Scroll across for more metrics. Select a model name to inspect its
+            graph, memory use and export details.
+          </div>
+        </div>
+      </section>
+      <section id="inspector" class="tab hide">
+        <div class="card topline between" style="margin-bottom: 16px">
+          <select id="pick" aria-label="Inspect model"></select
+          ><button class="btn" id="specific">Download this model</button>
+        </div>
+        <div id="detail"></div>
+      </section>
+      <section id="errors" class="tab hide">
+        <div class="card article">
+          <h2>Where did predictions change?</h2>
+          <p>
+            Compare the baseline with another model on the same held-out digits.
+            Each tile shows the true label and both predictions.
+          </p>
+          <div class="row" style="margin: 18px 0; flex-wrap: wrap">
+            <select id="compare" aria-label="Compare model"></select
+            ><select id="filter" aria-label="Filter examples">
+              <option value="different">Disagreements</option>
+              <option value="lost">New errors</option>
+              <option value="won">Errors fixed</option>
+              <option value="wrong">All errors</option>
+            </select>
+          </div>
+          <h3 id="totals"></h3>
+          <div id="tiles" class="tiles"></div>
+          <div class="foot">
+            Adapted samples from E. Alpaydin &amp; C. Kaynak,
+            <a href="https://doi.org/10.24432/C50P49"
+              >UCI Optical Recognition of Handwritten Digits</a
+            >
+            (1998),
+            <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a
+            >. Pixel values mapped to color.
+          </div>
+        </div>
+      </section>
+      <section id="method" class="tab hide">
+        <div class="card article" id="methodtext"></div>
+      </section>
+      <footer class="between">
+        <span>EdgeForge &nbsp; / &nbsp; v0.1.0</span><span id="stamp"></span>
+      </footer>
+    </main>
+    <script>
+      const [R, assets, examples] = [{"meta":{"dataset":"Custom classifier","data_sha256":"174ab870152899ff2dd5884201a662aa36ace346e59aeb0539ed4cade33b5ff1","seed":42,"val_n":36,"test_n":36,"device":"cpu","threads":1,"iterations":1000,"cal_n":106,"hardware":{"cpu":"AMD EPYC 9V74 80-Core Processor","gpu":null,"cores":9,"ram_gib":9.73,"os":"Linux","python":"3.12.16","onnx":"1.23.2","runtime":"1.32.0","numpy":"2.3.5","providers":["AzureExecutionProvider","CPUExecutionProvider"]},"timestamp":"2026-12-11T09:36:06.944844+00:00"},"rows":[{"id":"baseline","bytes":311,"sha256":"6271d8c967db5e7b7a3241dc6a781351602241ca8d5f403f3af6e324b197dbd7","graph":{"shape":[null,13],"input":"x","operators":{"MatMul":1,"Add":1},"constants":42},"val":100.0,"val_correct":36,"test":97.22222222222221,"test_correct":35,"p50":3.9755000000000003,"p95":8.813,"rss_mib":52.79296875,"delta_mib":10.265625,"provider":"CPUExecutionProvider"},{"id":"baseline-int8","bytes":762,"sha256":"8bee5e693e1563dd612aa9f83f06949fd60eeacdca7b584d7c7d3d81bb2a4404","graph":{"shape":[null,13],"input":"x","operators":{"DynamicQuantizeLinear":1,"Mul":2,"MatMulInteger":1,"Cast":1,"Add":1},"constants":48},"val":100.0,"val_correct":36,"test":97.22222222222221,"test_correct":35,"p50":4.797,"p95":5.458,"rss_mib":52.9375,"delta_mib":10.2734375,"provider":"CPUExecutionProvider"},{"id":"baseline-static","bytes":1455,"sha256":"7bce1a41187a4b567c9cb81b9a61b1b3f8c21e8d1b61aab860b366db0a59679d","graph":{"shape":[null,13],"input":"x","operators":{"DequantizeLinear":5,"QuantizeLinear":3,"MatMul":1,"Add":1},"constants":56},"val":100.0,"val_correct":36,"test":97.22222222222221,"test_correct":35,"p50":5.809,"p95":6.83145,"rss_mib":53.42578125,"delta_mib":10.890625,"provider":"CPUExecutionProvider"}],"policy":{"objective":"size","drop":1.0,"max_kib":null,"max_us":null},"winner":"baseline","frontier":["baseline","baseline-int8"],"errors":[]},{},null];
+      const $ = (id) => document.getElementById(id),
+        M = R.meta,
+        rows = R.rows,
+        base = rows[0],
+        H = M.hardware;
+      const escapeHTML = (s) =>
+        String(s)
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;");
+      const title = (r) =>
+        ({
+          baseline: "Baseline",
+          prune50: "Pruned 50%",
+          prune75: "Pruned 75%",
+          distilled: "Distilled",
+          small: "Compact",
+        })[r.id.split("-")[0]];
+      const precision = (r) =>
+        ({ int8: "INT8", static: "Static INT8", fp16: "FP16" })[
+          r.id.split("-")[1]
+        ] || (examples ? "FP32" : "Original");
+      const full = (r) => title(r) + " · " + precision(r);
+      const f = (v, n = 2) => v.toFixed(n),
+        row = (id) => rows.find((r) => r.id === id);
+      let winner;
+      for (let k = 0; k < 4; k++) {
+        let y = 98 - 18 * k,
+          s = "";
+        for (let j = -3; j <= 3; j++)
+          for (let d of [-1, 1])
+            s +=
+              '<path d="M' +
+              (100 + 10 * j - 40 * d) +
+              " " +
+              (y + 5 * j + 20 * d) +
+              "l" +
+              80 * d +
+              " " +
+              -40 * d +
+              '"/>';
+        $("art").insertAdjacentHTML(
+          "beforeend",
+          '<g transform="translate(0 0)"><path d="M20 ' +
+            y +
+            'l80 -40 80 40 -80 40Z" fill="url(#' +
+            (k === 3 ? "b" : "a") +
+            ')" stroke="#9ebeff" stroke-width="1.4"/><g stroke="#d3ebff" stroke-opacity=".45" stroke-width=".65">' +
+            s +
+            "</g></g>",
+        );
+      }
+      $("device").textContent = M.device.toUpperCase() + " · ONNX Runtime";
+      $("subtitle").textContent =
+        M.dataset +
+        "   /   " +
+        (M.device === "cpu" ? H.cpu : M.hardware.gpu || "CUDA") +
+        "   /   Batch 1";
+      $("total").textContent = rows.length + " models";
+      $("stamp").textContent =
+        "Recorded " +
+        M.timestamp.slice(0, 10) +
+        " · " +
+        M.iterations.toLocaleString() +
+        " timed runs per model";
+      $("errorTab").hidden = !examples;
+      function tab(id) {
+        document
+          .querySelectorAll(".tab")
+          .forEach((s) => s.classList.toggle("hide", s.id !== id));
+        document
+          .querySelectorAll("nav button")
+          .forEach((b) => b.classList.toggle("on", b.dataset.tab === id));
+      }
+      document
+        .querySelectorAll("nav button")
+        .forEach((b) => (b.onclick = () => tab(b.dataset.tab)));
+      function exportLink(href, name) {
+        let a = document.createElement("a");
+        a.download = name;
+        a.href = href;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+      }
+      function save(id) {
+        exportLink(
+          assets[id]
+            ? "data:application/octet-stream;base64," + assets[id]
+            : "models/" + id + ".onnx",
+          id + ".onnx",
+        );
+      }
+      $("download").onclick = () => {
+        if (winner) save(winner.id);
+      };
+      $("specific").onclick = () => save($("pick").value);
+      $("csv").onclick = () => {
+        const keys = [
+          "id",
+          "bytes",
+          "val",
+          "test",
+          "p50",
+          "p95",
+          "rss_mib",
+          "sha256",
+        ];
+        const lines = [
+          keys.join(",") + ",selected",
+          ...rows.map(
+            (r) => keys.map((k) => r[k]).join(",") + "," + (r === winner),
+          ),
+        ];
+        exportLink(
+          "data:text/csv;charset=utf-8," +
+            encodeURIComponent(lines.join("\r\n")),
+          "edgeforge-comparison.csv",
+        );
+      };
+      function update() {
+        const obj = $("objective").value,
+          cut = base.val - Number($("drop").value);
+        const max = (id) =>
+          $(id).value === "" ? Infinity : Number($(id).value);
+        const reason = (r) =>
+          r.val + 1e-10 < cut
+            ? "Accuracy"
+            : r.bytes > 1024 * max("kib")
+              ? "Size"
+              : r.p95 > max("us")
+                ? "Latency"
+                : "";
+        $("loss").textContent = f(+$("drop").value, 2) + " pp";
+        $("threshold").textContent = "Validation ≥ " + f(cut) + "%";
+        const primary = (r) =>
+          ({ size: r.bytes, speed: r.p95, accuracy: -r.val })[obj];
+        const rank = (a, b) =>
+          primary(a) - primary(b) ||
+          b.val - a.val ||
+          a.bytes - b.bytes ||
+          a.p95 - b.p95 ||
+          a.id.localeCompare(b.id);
+        const feasible = rows.filter((r) => !reason(r)).sort(rank);
+        winner = feasible[0];
+        $("note").textContent =
+          feasible.length +
+          " of " +
+          rows.length +
+          " models fit. " +
+          (winner
+            ? "Loss is measured in percentage points (pp) from the baseline."
+            : "Relax the limits to find a match.");
+        $("status").textContent = winner ? "Recommended" : "No match";
+        $("champ").textContent = winner ? full(winner) : "No eligible model";
+        $("reason").textContent = winner
+          ? {
+              size: "Smallest eligible file",
+              speed: "Lowest eligible p95",
+              accuracy: "Best eligible validation score",
+            }[obj]
+          : "Try a larger budget";
+        $("download").disabled = !winner;
+        $("size").innerHTML = winner
+          ? f(winner.bytes / 1024) + " <small>KiB</small>"
+          : "—";
+        $("saving").innerHTML = winner
+          ? "<b>" + f(base.bytes / winner.bytes, 1) + "×</b> size ratio"
+          : "";
+        $("acc").innerHTML = winner ? f(winner.test) + "<small>%</small>" : "—";
+        $("correct").textContent = winner
+          ? winner.test_correct + " / " + M.test_n + " correct"
+          : "";
+        $("lat").innerHTML = winner
+          ? f(winner.p95) + " <small>µs</small>"
+          : "—";
+        $("speed").textContent = winner
+          ? "Baseline " + f(base.p95) + " µs"
+          : "";
+        const sort = $("sort").value;
+        const order = [...rows].sort((a, b) =>
+          sort === "rank"
+            ? Number(!!reason(a)) - Number(!!reason(b)) || rank(a, b)
+            : sort === "val"
+              ? b.val - a.val
+              : a[sort] - b[sort],
+        );
+        $("table").innerHTML = order
+          .map(
+            (r) =>
+              '<tr class="' +
+              (r === winner ? "best" : "") +
+              '"><td><button class="name" data-id="' +
+              r.id +
+              '">' +
+              title(r) +
+              '</button> &nbsp;<span class="tag">' +
+              precision(r) +
+              '</span></td><td><span class="bar"><i style="width:' +
+              Math.min((r.bytes / base.bytes) * 100, 100) +
+              '%"></i></span><span class="num">' +
+              f(r.bytes / 1024) +
+              "</span></td><td>" +
+              f(r.val) +
+              "</td><td>" +
+              f(r.test) +
+              "</td><td>" +
+              f(r.p95) +
+              "</td><td>" +
+              (reason(r)
+                ? '<span class="out">' + reason(r) + "</span>"
+                : r === winner
+                  ? '<span class="badge mint">Selected</span>'
+                  : '<span class="ok">Fits</span>') +
+              "</td></tr>",
+          )
+          .join("");
+        document.querySelectorAll(".name").forEach(
+          (b) =>
+            (b.onclick = () => {
+              $("pick").value = b.dataset.id;
+              inspect();
+              tab("inspector");
+            }),
+        );
+        for (let id of ["pick", "compare"]) $(id).value = (winner || base).id;
+        inspect();
+        if (examples) errors();
+      }
+      function reset() {
+        const p = R.policy;
+        $("objective").value = p.objective;
+        $("drop").max = Math.max(5, p.drop);
+        $("drop").step = Number.isInteger(p.drop * 10) ? ".1" : "any";
+        $("drop").value = p.drop;
+        $("kib").value = p.max_kib ?? "";
+        $("us").value = p.max_us ?? "";
+        $("sort").value = "rank";
+        update();
+      }
+      function inspect() {
+        let r = row($("pick").value),
+          g = r.graph;
+        $("detail").innerHTML =
+          '<div class="details"><div class="card article"><h2>Graph structure</h2><p>Input &nbsp; <b>' +
+          escapeHTML(g.input) +
+          " [" +
+          g.shape.map((d) => d || "N").join(", ") +
+          "]</b></p><p>Initializer elements &nbsp; <b>" +
+          g.constants.toLocaleString() +
+          "</b></p><h3>Operators</h3>" +
+          Object.entries(g.operators)
+            .map(([k, v]) => "<p>" + escapeHTML(k) + " × " + v + "</p>")
+            .join("") +
+          '</div><div class="card article"><h2>Runtime profile</h2><p>Median latency &nbsp; <b>' +
+          f(r.p50) +
+          " µs</b></p><p>95th percentile &nbsp; <b>" +
+          f(r.p95) +
+          " µs</b></p><p>Sampled peak host RSS &nbsp; <b>" +
+          f(r.rss_mib) +
+          " MiB</b></p><p>Increase from worker start &nbsp; <b>" +
+          f(r.delta_mib) +
+          " MiB</b></p><p>File length &nbsp; <b>" +
+          r.bytes.toLocaleString() +
+          " bytes</b></p><p>Pareto frontier &nbsp; <b>" +
+          (R.frontier.includes(r.id) ? "Yes" : "No") +
+          '</b></p><h3>SHA-256</h3><div class="mono">' +
+          r.sha256 +
+          "</div></div></div>";
+      }
+      function errors() {
+        const pred = examples.pred[$("compare").value],
+          ref = examples.pred.baseline,
+          filter = $("filter").value;
+        let box = $("tiles");
+        box.replaceChildren();
+        examples.y.forEach((y, i) => {
+          let a = ref[i],
+            b = pred[i];
+          if (
+            !{
+              different: a !== b,
+              lost: a === y && b !== y,
+              won: a !== y && b === y,
+              wrong: b !== y,
+            }[filter]
+          )
+            return;
+          let tile = document.createElement("div");
+          tile.className = "tile";
+          tile.innerHTML =
+            '<canvas height="8" width="8"></canvas><b>Label ' +
+            y +
+            "</b><p>Baseline " +
+            a +
+            " → " +
+            b +
+            "</p>";
+          let c = tile.querySelector("canvas").getContext("2d");
+          examples.x[i].forEach((v, j) => {
+            c.fillStyle =
+              "rgb(" +
+              (15 + v * 6) +
+              "," +
+              (27 + v * 13) +
+              "," +
+              (65 + v * 11) +
+              ")";
+            c.fillRect(j % 8, Math.floor(j / 8), 1, 1);
+          });
+          box.appendChild(tile);
+        });
+        $("totals").textContent =
+          box.childElementCount + " matching samples out of " + M.test_n;
+      }
+      for (let id of ["pick", "compare"])
+        $(id).innerHTML = rows
+          .map((r) => '<option value="' + r.id + '">' + full(r) + "</option>")
+          .join("");
+      $("pick").onchange = inspect;
+      $("compare").onchange = errors;
+      $("filter").onchange = errors;
+      $("reset").onclick = reset;
+      for (let id of ["objective", "drop", "kib", "us", "sort"])
+        $(id).oninput = update;
+      $("methodtext").innerHTML =
+        "<h2>How to read this experiment</h2><p>This report replays recorded measurements. Changing a constraint ranks the existing files immediately. Download ONNX exports the current recommendation.</p>" +
+        (examples
+          ? "<h3>Training and evaluation</h3><p>Seed " +
+            M.seed +
+            " · " +
+            M.train +
+            " training samples · " +
+            M.val_n +
+            " validation · " +
+            M.test_n +
+            " held out. The baseline has hidden widths 256 and 128. Pruning removes units and fine-tunes the remaining weights. Compact and distilled share the same 48/24 architecture and initial weights. The distilled model also learns from teacher probabilities.</p>"
+          : "<h3>Custom model</h3><p>" +
+            M.val_n +
+            " validation · " +
+            M.test_n +
+            " test examples. The caller supplies the model and independent splits.</p>") +
+        "<h3>Selection rule</h3><p>The loss budget applies to validation accuracy only. Limits use exact values before rounding. Ties favor higher validation accuracy, then smaller files and lower p95 latency. A model is on the Pareto frontier if no other model is at least as good on all three metrics and strictly better on one. Repeatedly tuning based on test scores compromises the holdout.</p>" +
+        "<h3>Latency and memory</h3><p>One fresh process per model. " +
+        M.threads +
+        " intra-op thread(s), batch 1, 40 warm-ups, " +
+        M.iterations +
+        " timed ONNX Runtime calls. P95 is the 95th percentile in microseconds and includes runtime call overhead. Sampled process memory includes Python, input data and runtime overhead. It does not measure GPU memory. File size measures storage. Timing varies with system load.</p>" +
+        "<h3>Environment</h3><p>" +
+        escapeHTML(H.os) +
+        " · Python " +
+        H.python +
+        " · ONNX Runtime " +
+        H.runtime +
+        " · " +
+        M.device.toUpperCase() +
+        " · " +
+        H.ram_gib +
+        " GiB host RAM</p><h3>Skipped variants</h3><p>" +
+        escapeHTML(
+          R.errors.map((x) => x.id + " — " + x.error).join(" / ") || "None",
+        ) +
+        "</p>";
+      reset();
+    </script>
+  </body>
+</html>
