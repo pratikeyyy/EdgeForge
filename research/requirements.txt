@@ -1,0 +1,7 @@
+# Reference CPU experiment, Python 3.12. Install torch and torchvision from the CPU index first.
+torch==2.8.0
+torchvision==0.23.0
+numpy==2.3.5
+scikit-learn==1.8.0
+threadpoolctl==3.6.0
+pytest>=8,<10
