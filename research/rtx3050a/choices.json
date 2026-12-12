@@ -1,0 +1,342 @@
+{
+  "bytes": {
+    "winner": "resnet-fp16",
+    "rule": "p95",
+    "goal": "bytes",
+    "limits": {},
+    "drop": 1.0,
+    "audit": [
+      {
+        "id": "mobile-fp32",
+        "loss": {
+          "point": 2.5,
+          "p90": 5.0,
+          "p95": 6.25,
+          "fixed": 0,
+          "lost": 2
+        },
+        "rejected": [
+          "accuracy"
+        ],
+        "cost": 6211071
+      },
+      {
+        "id": "mobile-fp16",
+        "loss": {
+          "point": 2.5,
+          "p90": 5.0,
+          "p95": 6.25,
+          "fixed": 0,
+          "lost": 2
+        },
+        "rejected": [
+          "accuracy"
+        ],
+        "cost": 3148607
+      },
+      {
+        "id": "resnet-fp32",
+        "loss": {
+          "point": 0.0,
+          "p90": 0.0,
+          "p95": 0.0,
+          "fixed": 0,
+          "lost": 0
+        },
+        "rejected": [],
+        "cost": 44788171
+      },
+      {
+        "id": "resnet-fp16",
+        "loss": {
+          "point": 0.0,
+          "p90": 0.0,
+          "p95": 0.0,
+          "fixed": 0,
+          "lost": 0
+        },
+        "rejected": [],
+        "cost": 22415627
+      },
+      {
+        "id": "vit-fp32",
+        "loss": {
+          "point": -1.25,
+          "p90": 0.0,
+          "p95": 0.0,
+          "fixed": 1,
+          "lost": 0
+        },
+        "rejected": [],
+        "cost": 343259565
+      },
+      {
+        "id": "vit-fp16",
+        "loss": {
+          "point": -1.25,
+          "p90": 0.0,
+          "p95": 0.0,
+          "fixed": 1,
+          "lost": 0
+        },
+        "rejected": [],
+        "cost": 171661293
+      }
+    ]
+  },
+  "p95_ms": {
+    "winner": "resnet-fp16",
+    "rule": "p95",
+    "goal": "p95_ms",
+    "limits": {},
+    "drop": 1.0,
+    "audit": [
+      {
+        "id": "mobile-fp32",
+        "loss": {
+          "point": 2.5,
+          "p90": 5.0,
+          "p95": 6.25,
+          "fixed": 0,
+          "lost": 2
+        },
+        "rejected": [
+          "accuracy"
+        ],
+        "cost": 12.324570000000001
+      },
+      {
+        "id": "mobile-fp16",
+        "loss": {
+          "point": 2.5,
+          "p90": 5.0,
+          "p95": 6.25,
+          "fixed": 0,
+          "lost": 2
+        },
+        "rejected": [
+          "accuracy"
+        ],
+        "cost": 25.28047
+      },
+      {
+        "id": "resnet-fp32",
+        "loss": {
+          "point": 0.0,
+          "p90": 0.0,
+          "p95": 0.0,
+          "fixed": 0,
+          "lost": 0
+        },
+        "rejected": [],
+        "cost": 11.473125000000003
+      },
+      {
+        "id": "resnet-fp16",
+        "loss": {
+          "point": 0.0,
+          "p90": 0.0,
+          "p95": 0.0,
+          "fixed": 0,
+          "lost": 0
+        },
+        "rejected": [],
+        "cost": 11.233725000000003
+      },
+      {
+        "id": "vit-fp32",
+        "loss": {
+          "point": -1.25,
+          "p90": 0.0,
+          "p95": 0.0,
+          "fixed": 1,
+          "lost": 0
+        },
+        "rejected": [],
+        "cost": 18.984075
+      },
+      {
+        "id": "vit-fp16",
+        "loss": {
+          "point": -1.25,
+          "p90": 0.0,
+          "p95": 0.0,
+          "fixed": 1,
+          "lost": 0
+        },
+        "rejected": [],
+        "cost": 40.32486000000001
+      }
+    ]
+  },
+  "energy_mj": {
+    "winner": "resnet-fp16",
+    "rule": "p95",
+    "goal": "energy_mj",
+    "limits": {},
+    "drop": 1.0,
+    "audit": [
+      {
+        "id": "mobile-fp32",
+        "loss": {
+          "point": 2.5,
+          "p90": 5.0,
+          "p95": 6.25,
+          "fixed": 0,
+          "lost": 2
+        },
+        "rejected": [
+          "accuracy"
+        ],
+        "cost": 139.55348837209303
+      },
+      {
+        "id": "mobile-fp16",
+        "loss": {
+          "point": 2.5,
+          "p90": 5.0,
+          "p95": 6.25,
+          "fixed": 0,
+          "lost": 2
+        },
+        "rejected": [
+          "accuracy"
+        ],
+        "cost": 75.45703125
+      },
+      {
+        "id": "resnet-fp32",
+        "loss": {
+          "point": 0.0,
+          "p90": 0.0,
+          "p95": 0.0,
+          "fixed": 0,
+          "lost": 0
+        },
+        "rejected": [],
+        "cost": 157.20228384991844
+      },
+      {
+        "id": "resnet-fp16",
+        "loss": {
+          "point": 0.0,
+          "p90": 0.0,
+          "p95": 0.0,
+          "fixed": 0,
+          "lost": 0
+        },
+        "rejected": [],
+        "cost": 114.91264367816092
+      },
+      {
+        "id": "vit-fp32",
+        "loss": {
+          "point": -1.25,
+          "p90": 0.0,
+          "p95": 0.0,
+          "fixed": 1,
+          "lost": 0
+        },
+        "rejected": [],
+        "cost": 679.2420382165606
+      },
+      {
+        "id": "vit-fp16",
+        "loss": {
+          "point": -1.25,
+          "p90": 0.0,
+          "p95": 0.0,
+          "fixed": 1,
+          "lost": 0
+        },
+        "rejected": [],
+        "cost": 414.8333333333333
+      }
+    ]
+  },
+  "vram_mib": {
+    "winner": "resnet-fp16",
+    "rule": "p95",
+    "goal": "vram_mib",
+    "limits": {},
+    "drop": 1.0,
+    "audit": [
+      {
+        "id": "mobile-fp32",
+        "loss": {
+          "point": 2.5,
+          "p90": 5.0,
+          "p95": 6.25,
+          "fixed": 0,
+          "lost": 2
+        },
+        "rejected": [
+          "accuracy"
+        ],
+        "cost": 164.349609375
+      },
+      {
+        "id": "mobile-fp16",
+        "loss": {
+          "point": 2.5,
+          "p90": 5.0,
+          "p95": 6.25,
+          "fixed": 0,
+          "lost": 2
+        },
+        "rejected": [
+          "accuracy"
+        ],
+        "cost": 86.75537109375
+      },
+      {
+        "id": "resnet-fp32",
+        "loss": {
+          "point": 0.0,
+          "p90": 0.0,
+          "p95": 0.0,
+          "fixed": 0,
+          "lost": 0
+        },
+        "rejected": [],
+        "cost": 234.82470703125
+      },
+      {
+        "id": "resnet-fp16",
+        "loss": {
+          "point": 0.0,
+          "p90": 0.0,
+          "p95": 0.0,
+          "fixed": 0,
+          "lost": 0
+        },
+        "rejected": [],
+        "cost": 126.587890625
+      },
+      {
+        "id": "vit-fp32",
+        "loss": {
+          "point": -1.25,
+          "p90": 0.0,
+          "p95": 0.0,
+          "fixed": 1,
+          "lost": 0
+        },
+        "rejected": [],
+        "cost": 530.45947265625
+      },
+      {
+        "id": "vit-fp16",
+        "loss": {
+          "point": -1.25,
+          "p90": 0.0,
+          "p95": 0.0,
+          "fixed": 1,
+          "lost": 0
+        },
+        "rejected": [],
+        "cost": 280.7734375
+      }
+    ]
+  }
+}

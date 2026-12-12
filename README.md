@@ -8,6 +8,10 @@
 
 [![EdgeForge dashboard comparing 11 models under a validation accuracy budget](docs/media/dashboard.png)](https://pratikeyyy.github.io/EdgeForge/)
 
+## Does FP16 help on a 4 GB laptop GPU?
+
+On an RTX 3050 A Laptop GPU, all three PyTorch vision models preserved their FP32 predictions in FP16. Median board energy per call fell by 27–46%, while median latency rose by 13–43% in this session. ResNet-18 FP16 met the validation budget and used 114.91 mJ per call. [Explore the measurements and single-image memory profiles](research/rtx3050a/).
+
 ## When does compression cost too much accuracy?
 
 A new [vision experiment](research/PAPER.md) compares seven PyTorch configurations on 153 ant and bee photos. ResNet-18 static INT8 retained 147 correct answers and reduced median CPU latency from 15.16 to 4.11 ms on the measurement host. Static INT8 on MobileNetV3-Small dropped from 144 to 73 correct. Applying quantization only to its linear layers recovered the original count.
@@ -133,10 +137,10 @@ Each experiment stores report.json, comparison.csv, per-model timing and predict
 ### Hardware options and limits
 
 - CPU mode tries dynamic per-channel INT8 on MatMul/Gemm and calibration-based static INT8 when x_cal is provided. A graph without supported operators may retain only the original. Unsupported conversions appear in the Method tab.
-- For CUDA, use a separate environment with compatible GPU drivers, CUDA and cuDNN. Install PyTorch for training, then `python -m pip install -e ".[cuda,demo]"`. Check `edgeforge doctor` and run `edgeforge demo --device cuda --out runs/local-gpu`. This experimental path compares original and FP16 inference with CPU fallback disabled. The training code runs on CPU. No CUDA result is claimed.
+- For CUDA, use a separate environment with compatible GPU drivers, CUDA and cuDNN. Install PyTorch for training, then `python -m pip install -e ".[cuda,demo]"`. Check `edgeforge doctor` and run `edgeforge demo --device cuda --out runs/local-gpu`. This experimental path compares original and FP16 inference with CPU fallback disabled. The training code runs on CPU. The CUDA results above cover the separate PyTorch vision study only.
 - Disk size, sampled host process RSS and GPU VRAM are different measures. This version has no VRAM budget, TensorRT engine or mobile runtime. It supports structured pruning and distillation on the included trainable architecture only. Imported graphs use precision conversion.
 - Demo training uses PyTorch. Some ONNX Runtime releases may also load PyTorch during quantization. Use the full documented environment for conversions.
-- Optional container build with `docker build -t edgeforge-lab .` and `docker run --rm -v "$PWD/runs:/outputs" edgeforge-lab demo --out /outputs/local-docker` in a POSIX shell. The image builds the CLI. GitHub Actions runs the CPU test suite and a training smoke test. Docker, Windows and GPU paths remain unverified.
+- Optional container build with `docker build -t edgeforge-lab .` and `docker run --rm -v "$PWD/runs:/outputs" edgeforge-lab demo --out /outputs/local-docker` in a POSIX shell. The image builds the CLI. GitHub Actions runs the CPU test suite and a training smoke test. The Docker and Windows ONNX GPU workflows remain unverified.
 
 ### Data and attribution
 
