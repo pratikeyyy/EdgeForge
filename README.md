@@ -2,9 +2,9 @@
 
 **Which AI model fits on your device?** EdgeForge benchmarks ONNX classifiers on your hardware and selects the smallest, fastest or most accurate model that meets your limits.
 
-[Download the interactive demo](https://github.com/pratikeyyy/EdgeForge/raw/refs/heads/main/runs/digits/index.html) · [60-second walkthrough](docs/media/walkthrough.mp4) · [Beginner’s guide](docs/GUIDE.md) · [Experiment results](docs/STUDY.md)
+**[Open the live demo](https://pratikeyyy.github.io/EdgeForge/)** · [Download the offline demo](https://github.com/pratikeyyy/EdgeForge/raw/refs/heads/main/runs/digits/index.html) · [60-second walkthrough](docs/media/walkthrough.mp4) · [Beginner’s guide](docs/GUIDE.md) · [Experiment results](docs/STUDY.md)
 
-[![EdgeForge dashboard comparing 11 models under a validation accuracy budget](docs/media/dashboard.png)](docs/GUIDE.md)
+[![EdgeForge dashboard comparing 11 models under a validation accuracy budget](docs/media/dashboard.png)](https://pratikeyyy.github.io/EdgeForge/)
 
 ## Can a 199 KiB digit reader fit in 10 KiB?
 
@@ -12,7 +12,7 @@ Yes, with a measurable trade-off. In the first experiment the original model rec
 
 ## See the result in 60 seconds
 
-Open [the recorded experiment](runs/digits/index.html) in a browser after extraction. All 11 digit models and the error explorer are embedded. No server or Python required. On GitHub, download the HTML file and open it in a browser. The Windows shortcut `Open-Demo.cmd` opens this page.
+Open the [live dashboard](https://pratikeyyy.github.io/EdgeForge/) or run [the recorded experiment](runs/digits/index.html) in a browser after extraction. All 11 digit models and the error explorer are embedded. No server or Python required. On GitHub, download the HTML file and open it in a browser. The Windows shortcut `Open-Demo.cmd` opens this page.
 
 1. Enter 10 KiB. The 7.29 KiB Compact INT8 model fits the one percentage point validation budget.
 2. Enter 5 KiB. No model fits and export switches off.
@@ -128,7 +128,7 @@ Each experiment stores report.json, comparison.csv, per-model timing and predict
 - For CUDA, use a separate environment with compatible GPU drivers, CUDA and cuDNN. Install PyTorch for training, then `python -m pip install -e ".[cuda,demo]"`. Check `edgeforge doctor` and run `edgeforge demo --device cuda --out runs/local-gpu`. This experimental path compares original and FP16 inference with CPU fallback disabled. The training code runs on CPU. No CUDA result is claimed.
 - Disk size, sampled host process RSS and GPU VRAM are different measures. This version has no VRAM budget, TensorRT engine or mobile runtime. It supports structured pruning and distillation on the included trainable architecture only. Imported graphs use precision conversion.
 - Demo training uses PyTorch. Some ONNX Runtime releases may also load PyTorch during quantization. Use the full documented environment for conversions.
-- Optional container build with `docker build -t edgeforge-lab .` and `docker run --rm -v "$PWD/runs:/outputs" edgeforge-lab demo --out /outputs/local-docker` in a POSIX shell. The image builds the CLI. Docker, Windows, hosted CI and GPU paths were not run in the reference environment.
+- Optional container build with `docker build -t edgeforge-lab .` and `docker run --rm -v "$PWD/runs:/outputs" edgeforge-lab demo --out /outputs/local-docker` in a POSIX shell. The image builds the CLI. GitHub Actions runs the CPU test suite and a training smoke test. Docker, Windows and GPU paths remain unverified.
 
 ### Data and attribution
 
