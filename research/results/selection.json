@@ -1,0 +1,2680 @@
+{
+  "digits": {
+    "digits": {
+      "point": {
+        "winner": "small-int8",
+        "rule": "point",
+        "goal": "bytes",
+        "limits": {},
+        "drop": 1.0,
+        "audit": [
+          {
+            "id": "baseline",
+            "loss": {
+              "point": 0.0,
+              "p90": 0.0,
+              "p95": 0.0,
+              "fixed": 0,
+              "lost": 0
+            },
+            "rejected": [],
+            "cost": 203742
+          },
+          {
+            "id": "baseline-int8",
+            "loss": {
+              "point": 0.0,
+              "p90": 0.0,
+              "p95": 0.0,
+              "fixed": 0,
+              "lost": 0
+            },
+            "rejected": [],
+            "cost": 56271
+          },
+          {
+            "id": "baseline-static",
+            "loss": {
+              "point": 0.0,
+              "p90": 0.0,
+              "p95": 0.0,
+              "fixed": 0,
+              "lost": 0
+            },
+            "rejected": [],
+            "cost": 56759
+          },
+          {
+            "id": "distilled",
+            "loss": {
+              "point": 1.1142061281337048,
+              "p90": 1.9498607242339834,
+              "p95": 2.2284122562674096,
+              "fixed": 1,
+              "lost": 5
+            },
+            "rejected": [
+              "accuracy"
+            ],
+            "cost": 18611
+          },
+          {
+            "id": "distilled-int8",
+            "loss": {
+              "point": 1.1142061281337048,
+              "p90": 1.9498607242339834,
+              "p95": 2.2284122562674096,
+              "fixed": 1,
+              "lost": 5
+            },
+            "rejected": [
+              "accuracy"
+            ],
+            "cost": 7465
+          },
+          {
+            "id": "prune50",
+            "loss": {
+              "point": 0.8356545961002786,
+              "p90": 1.6713091922005572,
+              "p95": 1.9498607242339834,
+              "fixed": 2,
+              "lost": 5
+            },
+            "rejected": [],
+            "cost": 69338
+          },
+          {
+            "id": "prune50-int8",
+            "loss": {
+              "point": 0.8356545961002786,
+              "p90": 1.6713091922005572,
+              "p95": 1.9498607242339834,
+              "fixed": 2,
+              "lost": 5
+            },
+            "rejected": [],
+            "cost": 21118
+          },
+          {
+            "id": "prune75",
+            "loss": {
+              "point": 1.9498607242339834,
+              "p90": 3.3426183844011144,
+              "p95": 3.6211699164345403,
+              "fixed": 3,
+              "lost": 10
+            },
+            "rejected": [
+              "accuracy"
+            ],
+            "cost": 26709
+          },
+          {
+            "id": "prune75-int8",
+            "loss": {
+              "point": 1.9498607242339834,
+              "p90": 3.3426183844011144,
+              "p95": 3.6211699164345403,
+              "fixed": 3,
+              "lost": 10
+            },
+            "rejected": [
+              "accuracy"
+            ],
+            "cost": 9683
+          },
+          {
+            "id": "small",
+            "loss": {
+              "point": 0.2785515320334262,
+              "p90": 1.1142061281337048,
+              "p95": 1.392757660167131,
+              "fixed": 2,
+              "lost": 3
+            },
+            "rejected": [],
+            "cost": 18607
+          },
+          {
+            "id": "small-int8",
+            "loss": {
+              "point": 0.2785515320334262,
+              "p90": 1.1142061281337048,
+              "p95": 1.392757660167131,
+              "fixed": 2,
+              "lost": 3
+            },
+            "rejected": [],
+            "cost": 7461
+          }
+        ],
+        "loss_test_pp": 1.3888888888888888,
+        "breach": true,
+        "saved_pct": 96.33801572577083
+      },
+      "p90": {
+        "winner": "baseline-int8",
+        "rule": "p90",
+        "goal": "bytes",
+        "limits": {},
+        "drop": 1.0,
+        "audit": [
+          {
+            "id": "baseline",
+            "loss": {
+              "point": 0.0,
+              "p90": 0.0,
+              "p95": 0.0,
+              "fixed": 0,
+              "lost": 0
+            },
+            "rejected": [],
+            "cost": 203742
+          },
+          {
+            "id": "baseline-int8",
+            "loss": {
+              "point": 0.0,
+              "p90": 0.0,
+              "p95": 0.0,
+              "fixed": 0,
+              "lost": 0
+            },
+            "rejected": [],
+            "cost": 56271
+          },
+          {
+            "id": "baseline-static",
+            "loss": {
+              "point": 0.0,
+              "p90": 0.0,
+              "p95": 0.0,
+              "fixed": 0,
+              "lost": 0
+            },
+            "rejected": [],
+            "cost": 56759
+          },
+          {
+            "id": "distilled",
+            "loss": {
+              "point": 1.1142061281337048,
+              "p90": 1.9498607242339834,
+              "p95": 2.2284122562674096,
+              "fixed": 1,
+              "lost": 5
+            },
+            "rejected": [
+              "accuracy"
+            ],
+            "cost": 18611
+          },
+          {
+            "id": "distilled-int8",
+            "loss": {
+              "point": 1.1142061281337048,
+              "p90": 1.9498607242339834,
+              "p95": 2.2284122562674096,
+              "fixed": 1,
+              "lost": 5
+            },
+            "rejected": [
+              "accuracy"
+            ],
+            "cost": 7465
+          },
+          {
+            "id": "prune50",
+            "loss": {
+              "point": 0.8356545961002786,
+              "p90": 1.6713091922005572,
+              "p95": 1.9498607242339834,
+              "fixed": 2,
+              "lost": 5
+            },
+            "rejected": [
+              "accuracy"
+            ],
+            "cost": 69338
+          },
+          {
+            "id": "prune50-int8",
+            "loss": {
+              "point": 0.8356545961002786,
+              "p90": 1.6713091922005572,
+              "p95": 1.9498607242339834,
+              "fixed": 2,
+              "lost": 5
+            },
+            "rejected": [
+              "accuracy"
+            ],
+            "cost": 21118
+          },
+          {
+            "id": "prune75",
+            "loss": {
+              "point": 1.9498607242339834,
+              "p90": 3.3426183844011144,
+              "p95": 3.6211699164345403,
+              "fixed": 3,
+              "lost": 10
+            },
+            "rejected": [
+              "accuracy"
+            ],
+            "cost": 26709
+          },
+          {
+            "id": "prune75-int8",
+            "loss": {
+              "point": 1.9498607242339834,
+              "p90": 3.3426183844011144,
+              "p95": 3.6211699164345403,
+              "fixed": 3,
+              "lost": 10
+            },
+            "rejected": [
+              "accuracy"
+            ],
+            "cost": 9683
+          },
+          {
+            "id": "small",
+            "loss": {
+              "point": 0.2785515320334262,
+              "p90": 1.1142061281337048,
+              "p95": 1.392757660167131,
+              "fixed": 2,
+              "lost": 3
+            },
+            "rejected": [
+              "accuracy"
+            ],
+            "cost": 18607
+          },
+          {
+            "id": "small-int8",
+            "loss": {
+              "point": 0.2785515320334262,
+              "p90": 1.1142061281337048,
+              "p95": 1.392757660167131,
+              "fixed": 2,
+              "lost": 3
+            },
+            "rejected": [
+              "accuracy"
+            ],
+            "cost": 7461
+          }
+        ],
+        "loss_test_pp": 0.0,
+        "breach": false,
+        "saved_pct": 72.38124687104279
+      },
+      "p95": {
+        "winner": "baseline-int8",
+        "rule": "p95",
+        "goal": "bytes",
+        "limits": {},
+        "drop": 1.0,
+        "audit": [
+          {
+            "id": "baseline",
+            "loss": {
+              "point": 0.0,
+              "p90": 0.0,
+              "p95": 0.0,
+              "fixed": 0,
+              "lost": 0
+            },
+            "rejected": [],
+            "cost": 203742
+          },
+          {
+            "id": "baseline-int8",
+            "loss": {
+              "point": 0.0,
+              "p90": 0.0,
+              "p95": 0.0,
+              "fixed": 0,
+              "lost": 0
+            },
+            "rejected": [],
+            "cost": 56271
+          },
+          {
+            "id": "baseline-static",
+            "loss": {
+              "point": 0.0,
+              "p90": 0.0,
+              "p95": 0.0,
+              "fixed": 0,
+              "lost": 0
+            },
+            "rejected": [],
+            "cost": 56759
+          },
+          {
+            "id": "distilled",
+            "loss": {
+              "point": 1.1142061281337048,
+              "p90": 1.9498607242339834,
+              "p95": 2.2284122562674096,
+              "fixed": 1,
+              "lost": 5
+            },
+            "rejected": [
+              "accuracy"
+            ],
+            "cost": 18611
+          },
+          {
+            "id": "distilled-int8",
+            "loss": {
+              "point": 1.1142061281337048,
+              "p90": 1.9498607242339834,
+              "p95": 2.2284122562674096,
+              "fixed": 1,
+              "lost": 5
+            },
+            "rejected": [
+              "accuracy"
+            ],
+            "cost": 7465
+          },
+          {
+            "id": "prune50",
+            "loss": {
+              "point": 0.8356545961002786,
+              "p90": 1.6713091922005572,
+              "p95": 1.9498607242339834,
+              "fixed": 2,
+              "lost": 5
+            },
+            "rejected": [
+              "accuracy"
+            ],
+            "cost": 69338
+          },
+          {
+            "id": "prune50-int8",
+            "loss": {
+              "point": 0.8356545961002786,
+              "p90": 1.6713091922005572,
+              "p95": 1.9498607242339834,
+              "fixed": 2,
+              "lost": 5
+            },
+            "rejected": [
+              "accuracy"
+            ],
+            "cost": 21118
+          },
+          {
+            "id": "prune75",
+            "loss": {
+              "point": 1.9498607242339834,
+              "p90": 3.3426183844011144,
+              "p95": 3.6211699164345403,
+              "fixed": 3,
+              "lost": 10
+            },
+            "rejected": [
+              "accuracy"
+            ],
+            "cost": 26709
+          },
+          {
+            "id": "prune75-int8",
+            "loss": {
+              "point": 1.9498607242339834,
+              "p90": 3.3426183844011144,
+              "p95": 3.6211699164345403,
+              "fixed": 3,
+              "lost": 10
+            },
+            "rejected": [
+              "accuracy"
+            ],
+            "cost": 9683
+          },
+          {
+            "id": "small",
+            "loss": {
+              "point": 0.2785515320334262,
+              "p90": 1.1142061281337048,
+              "p95": 1.392757660167131,
+              "fixed": 2,
+              "lost": 3
+            },
+            "rejected": [
+              "accuracy"
+            ],
+            "cost": 18607
+          },
+          {
+            "id": "small-int8",
+            "loss": {
+              "point": 0.2785515320334262,
+              "p90": 1.1142061281337048,
+              "p95": 1.392757660167131,
+              "fixed": 2,
+              "lost": 3
+            },
+            "rejected": [
+              "accuracy"
+            ],
+            "cost": 7461
+          }
+        ],
+        "loss_test_pp": 0.0,
+        "breach": false,
+        "saved_pct": 72.38124687104279
+      }
+    },
+    "seed7": {
+      "point": {
+        "winner": "small-int8",
+        "rule": "point",
+        "goal": "bytes",
+        "limits": {},
+        "drop": 1.0,
+        "audit": [
+          {
+            "id": "baseline",
+            "loss": {
+              "point": 0.0,
+              "p90": 0.0,
+              "p95": 0.0,
+              "fixed": 0,
+              "lost": 0
+            },
+            "rejected": [],
+            "cost": 203742
+          },
+          {
+            "id": "baseline-int8",
+            "loss": {
+              "point": 0.0,
+              "p90": 0.0,
+              "p95": 0.0,
+              "fixed": 0,
+              "lost": 0
+            },
+            "rejected": [],
+            "cost": 56271
+          },
+          {
+            "id": "baseline-static",
+            "loss": {
+              "point": 0.0,
+              "p90": 0.0,
+              "p95": 0.0,
+              "fixed": 0,
+              "lost": 0
+            },
+            "rejected": [],
+            "cost": 56758
+          },
+          {
+            "id": "distilled",
+            "loss": {
+              "point": 0.2785515320334262,
+              "p90": 0.8356545961002786,
+              "p95": 1.1142061281337048,
+              "fixed": 1,
+              "lost": 2
+            },
+            "rejected": [],
+            "cost": 18611
+          },
+          {
+            "id": "distilled-int8",
+            "loss": {
+              "point": 0.5571030640668524,
+              "p90": 1.392757660167131,
+              "p95": 1.392757660167131,
+              "fixed": 1,
+              "lost": 3
+            },
+            "rejected": [],
+            "cost": 7465
+          },
+          {
+            "id": "prune50",
+            "loss": {
+              "point": -0.2785515320334262,
+              "p90": 0.0,
+              "p95": 0.0,
+              "fixed": 1,
+              "lost": 0
+            },
+            "rejected": [],
+            "cost": 69338
+          },
+          {
+            "id": "prune50-int8",
+            "loss": {
+              "point": -0.2785515320334262,
+              "p90": 0.0,
+              "p95": 0.0,
+              "fixed": 1,
+              "lost": 0
+            },
+            "rejected": [],
+            "cost": 21118
+          },
+          {
+            "id": "prune75",
+            "loss": {
+              "point": 0.5571030640668524,
+              "p90": 1.6713091922005572,
+              "p95": 1.9498607242339834,
+              "fixed": 3,
+              "lost": 5
+            },
+            "rejected": [],
+            "cost": 26709
+          },
+          {
+            "id": "prune75-int8",
+            "loss": {
+              "point": 0.8356545961002786,
+              "p90": 1.6713091922005572,
+              "p95": 1.9498607242339834,
+              "fixed": 2,
+              "lost": 5
+            },
+            "rejected": [],
+            "cost": 9683
+          },
+          {
+            "id": "small",
+            "loss": {
+              "point": 0.8356545961002786,
+              "p90": 1.6713091922005572,
+              "p95": 1.9498607242339834,
+              "fixed": 2,
+              "lost": 5
+            },
+            "rejected": [],
+            "cost": 18607
+          },
+          {
+            "id": "small-int8",
+            "loss": {
+              "point": 0.8356545961002786,
+              "p90": 1.6713091922005572,
+              "p95": 1.9498607242339834,
+              "fixed": 2,
+              "lost": 5
+            },
+            "rejected": [],
+            "cost": 7461
+          }
+        ],
+        "loss_test_pp": 1.1111111111111112,
+        "breach": true,
+        "saved_pct": 96.33801572577083
+      },
+      "p90": {
+        "winner": "distilled",
+        "rule": "p90",
+        "goal": "bytes",
+        "limits": {},
+        "drop": 1.0,
+        "audit": [
+          {
+            "id": "baseline",
+            "loss": {
+              "point": 0.0,
+              "p90": 0.0,
+              "p95": 0.0,
+              "fixed": 0,
+              "lost": 0
+            },
+            "rejected": [],
+            "cost": 203742
+          },
+          {
+            "id": "baseline-int8",
+            "loss": {
+              "point": 0.0,
+              "p90": 0.0,
+              "p95": 0.0,
+              "fixed": 0,
+              "lost": 0
+            },
+            "rejected": [],
+            "cost": 56271
+          },
+          {
+            "id": "baseline-static",
+            "loss": {
+              "point": 0.0,
+              "p90": 0.0,
+              "p95": 0.0,
+              "fixed": 0,
+              "lost": 0
+            },
+            "rejected": [],
+            "cost": 56758
+          },
+          {
+            "id": "distilled",
+            "loss": {
+              "point": 0.2785515320334262,
+              "p90": 0.8356545961002786,
+              "p95": 1.1142061281337048,
+              "fixed": 1,
+              "lost": 2
+            },
+            "rejected": [],
+            "cost": 18611
+          },
+          {
+            "id": "distilled-int8",
+            "loss": {
+              "point": 0.5571030640668524,
+              "p90": 1.392757660167131,
+              "p95": 1.392757660167131,
+              "fixed": 1,
+              "lost": 3
+            },
+            "rejected": [
+              "accuracy"
+            ],
+            "cost": 7465
+          },
+          {
+            "id": "prune50",
+            "loss": {
+              "point": -0.2785515320334262,
+              "p90": 0.0,
+              "p95": 0.0,
+              "fixed": 1,
+              "lost": 0
+            },
+            "rejected": [],
+            "cost": 69338
+          },
+          {
+            "id": "prune50-int8",
+            "loss": {
+              "point": -0.2785515320334262,
+              "p90": 0.0,
+              "p95": 0.0,
+              "fixed": 1,
+              "lost": 0
+            },
+            "rejected": [],
+            "cost": 21118
+          },
+          {
+            "id": "prune75",
+            "loss": {
+              "point": 0.5571030640668524,
+              "p90": 1.6713091922005572,
+              "p95": 1.9498607242339834,
+              "fixed": 3,
+              "lost": 5
+            },
+            "rejected": [
+              "accuracy"
+            ],
+            "cost": 26709
+          },
+          {
+            "id": "prune75-int8",
+            "loss": {
+              "point": 0.8356545961002786,
+              "p90": 1.6713091922005572,
+              "p95": 1.9498607242339834,
+              "fixed": 2,
+              "lost": 5
+            },
+            "rejected": [
+              "accuracy"
+            ],
+            "cost": 9683
+          },
+          {
+            "id": "small",
+            "loss": {
+              "point": 0.8356545961002786,
+              "p90": 1.6713091922005572,
+              "p95": 1.9498607242339834,
+              "fixed": 2,
+              "lost": 5
+            },
+            "rejected": [
+              "accuracy"
+            ],
+            "cost": 18607
+          },
+          {
+            "id": "small-int8",
+            "loss": {
+              "point": 0.8356545961002786,
+              "p90": 1.6713091922005572,
+              "p95": 1.9498607242339834,
+              "fixed": 2,
+              "lost": 5
+            },
+            "rejected": [
+              "accuracy"
+            ],
+            "cost": 7461
+          }
+        ],
+        "loss_test_pp": 1.1111111111111112,
+        "breach": true,
+        "saved_pct": 90.86540821234699
+      },
+      "p95": {
+        "winner": "prune50-int8",
+        "rule": "p95",
+        "goal": "bytes",
+        "limits": {},
+        "drop": 1.0,
+        "audit": [
+          {
+            "id": "baseline",
+            "loss": {
+              "point": 0.0,
+              "p90": 0.0,
+              "p95": 0.0,
+              "fixed": 0,
+              "lost": 0
+            },
+            "rejected": [],
+            "cost": 203742
+          },
+          {
+            "id": "baseline-int8",
+            "loss": {
+              "point": 0.0,
+              "p90": 0.0,
+              "p95": 0.0,
+              "fixed": 0,
+              "lost": 0
+            },
+            "rejected": [],
+            "cost": 56271
+          },
+          {
+            "id": "baseline-static",
+            "loss": {
+              "point": 0.0,
+              "p90": 0.0,
+              "p95": 0.0,
+              "fixed": 0,
+              "lost": 0
+            },
+            "rejected": [],
+            "cost": 56758
+          },
+          {
+            "id": "distilled",
+            "loss": {
+              "point": 0.2785515320334262,
+              "p90": 0.8356545961002786,
+              "p95": 1.1142061281337048,
+              "fixed": 1,
+              "lost": 2
+            },
+            "rejected": [
+              "accuracy"
+            ],
+            "cost": 18611
+          },
+          {
+            "id": "distilled-int8",
+            "loss": {
+              "point": 0.5571030640668524,
+              "p90": 1.392757660167131,
+              "p95": 1.392757660167131,
+              "fixed": 1,
+              "lost": 3
+            },
+            "rejected": [
+              "accuracy"
+            ],
+            "cost": 7465
+          },
+          {
+            "id": "prune50",
+            "loss": {
+              "point": -0.2785515320334262,
+              "p90": 0.0,
+              "p95": 0.0,
+              "fixed": 1,
+              "lost": 0
+            },
+            "rejected": [],
+            "cost": 69338
+          },
+          {
+            "id": "prune50-int8",
+            "loss": {
+              "point": -0.2785515320334262,
+              "p90": 0.0,
+              "p95": 0.0,
+              "fixed": 1,
+              "lost": 0
+            },
+            "rejected": [],
+            "cost": 21118
+          },
+          {
+            "id": "prune75",
+            "loss": {
+              "point": 0.5571030640668524,
+              "p90": 1.6713091922005572,
+              "p95": 1.9498607242339834,
+              "fixed": 3,
+              "lost": 5
+            },
+            "rejected": [
+              "accuracy"
+            ],
+            "cost": 26709
+          },
+          {
+            "id": "prune75-int8",
+            "loss": {
+              "point": 0.8356545961002786,
+              "p90": 1.6713091922005572,
+              "p95": 1.9498607242339834,
+              "fixed": 2,
+              "lost": 5
+            },
+            "rejected": [
+              "accuracy"
+            ],
+            "cost": 9683
+          },
+          {
+            "id": "small",
+            "loss": {
+              "point": 0.8356545961002786,
+              "p90": 1.6713091922005572,
+              "p95": 1.9498607242339834,
+              "fixed": 2,
+              "lost": 5
+            },
+            "rejected": [
+              "accuracy"
+            ],
+            "cost": 18607
+          },
+          {
+            "id": "small-int8",
+            "loss": {
+              "point": 0.8356545961002786,
+              "p90": 1.6713091922005572,
+              "p95": 1.9498607242339834,
+              "fixed": 2,
+              "lost": 5
+            },
+            "rejected": [
+              "accuracy"
+            ],
+            "cost": 7461
+          }
+        ],
+        "loss_test_pp": 0.2777777777777778,
+        "breach": false,
+        "saved_pct": 89.63493045125698
+      }
+    },
+    "seed19": {
+      "point": {
+        "winner": "prune50-int8",
+        "rule": "point",
+        "goal": "bytes",
+        "limits": {},
+        "drop": 1.0,
+        "audit": [
+          {
+            "id": "baseline",
+            "loss": {
+              "point": 0.0,
+              "p90": 0.0,
+              "p95": 0.0,
+              "fixed": 0,
+              "lost": 0
+            },
+            "rejected": [],
+            "cost": 203742
+          },
+          {
+            "id": "baseline-int8",
+            "loss": {
+              "point": 0.0,
+              "p90": 0.0,
+              "p95": 0.0,
+              "fixed": 0,
+              "lost": 0
+            },
+            "rejected": [],
+            "cost": 56271
+          },
+          {
+            "id": "baseline-static",
+            "loss": {
+              "point": 0.0,
+              "p90": 0.0,
+              "p95": 0.0,
+              "fixed": 0,
+              "lost": 0
+            },
+            "rejected": [],
+            "cost": 56759
+          },
+          {
+            "id": "distilled",
+            "loss": {
+              "point": 1.6713091922005572,
+              "p90": 2.5069637883008355,
+              "p95": 2.785515320334262,
+              "fixed": 0,
+              "lost": 6
+            },
+            "rejected": [
+              "accuracy"
+            ],
+            "cost": 18611
+          },
+          {
+            "id": "distilled-int8",
+            "loss": {
+              "point": 1.6713091922005572,
+              "p90": 2.5069637883008355,
+              "p95": 2.785515320334262,
+              "fixed": 0,
+              "lost": 6
+            },
+            "rejected": [
+              "accuracy"
+            ],
+            "cost": 7465
+          },
+          {
+            "id": "prune50",
+            "loss": {
+              "point": 0.5571030640668524,
+              "p90": 1.392757660167131,
+              "p95": 1.6713091922005572,
+              "fixed": 2,
+              "lost": 4
+            },
+            "rejected": [],
+            "cost": 69338
+          },
+          {
+            "id": "prune50-int8",
+            "loss": {
+              "point": 0.5571030640668524,
+              "p90": 1.392757660167131,
+              "p95": 1.6713091922005572,
+              "fixed": 2,
+              "lost": 4
+            },
+            "rejected": [],
+            "cost": 21118
+          },
+          {
+            "id": "prune75",
+            "loss": {
+              "point": 2.2284122562674096,
+              "p90": 3.6211699164345403,
+              "p95": 3.8997214484679668,
+              "fixed": 2,
+              "lost": 10
+            },
+            "rejected": [
+              "accuracy"
+            ],
+            "cost": 26709
+          },
+          {
+            "id": "prune75-int8",
+            "loss": {
+              "point": 2.2284122562674096,
+              "p90": 3.6211699164345403,
+              "p95": 3.8997214484679668,
+              "fixed": 2,
+              "lost": 10
+            },
+            "rejected": [
+              "accuracy"
+            ],
+            "cost": 9683
+          },
+          {
+            "id": "small",
+            "loss": {
+              "point": 1.6713091922005572,
+              "p90": 2.5069637883008355,
+              "p95": 2.785515320334262,
+              "fixed": 0,
+              "lost": 6
+            },
+            "rejected": [
+              "accuracy"
+            ],
+            "cost": 18607
+          },
+          {
+            "id": "small-int8",
+            "loss": {
+              "point": 1.392757660167131,
+              "p90": 2.2284122562674096,
+              "p95": 2.5069637883008355,
+              "fixed": 0,
+              "lost": 5
+            },
+            "rejected": [
+              "accuracy"
+            ],
+            "cost": 7461
+          }
+        ],
+        "loss_test_pp": 0.5555555555555556,
+        "breach": false,
+        "saved_pct": 89.63493045125698
+      },
+      "p90": {
+        "winner": "baseline-int8",
+        "rule": "p90",
+        "goal": "bytes",
+        "limits": {},
+        "drop": 1.0,
+        "audit": [
+          {
+            "id": "baseline",
+            "loss": {
+              "point": 0.0,
+              "p90": 0.0,
+              "p95": 0.0,
+              "fixed": 0,
+              "lost": 0
+            },
+            "rejected": [],
+            "cost": 203742
+          },
+          {
+            "id": "baseline-int8",
+            "loss": {
+              "point": 0.0,
+              "p90": 0.0,
+              "p95": 0.0,
+              "fixed": 0,
+              "lost": 0
+            },
+            "rejected": [],
+            "cost": 56271
+          },
+          {
+            "id": "baseline-static",
+            "loss": {
+              "point": 0.0,
+              "p90": 0.0,
+              "p95": 0.0,
+              "fixed": 0,
+              "lost": 0
+            },
+            "rejected": [],
+            "cost": 56759
+          },
+          {
+            "id": "distilled",
+            "loss": {
+              "point": 1.6713091922005572,
+              "p90": 2.5069637883008355,
+              "p95": 2.785515320334262,
+              "fixed": 0,
+              "lost": 6
+            },
+            "rejected": [
+              "accuracy"
+            ],
+            "cost": 18611
+          },
+          {
+            "id": "distilled-int8",
+            "loss": {
+              "point": 1.6713091922005572,
+              "p90": 2.5069637883008355,
+              "p95": 2.785515320334262,
+              "fixed": 0,
+              "lost": 6
+            },
+            "rejected": [
+              "accuracy"
+            ],
+            "cost": 7465
+          },
+          {
+            "id": "prune50",
+            "loss": {
+              "point": 0.5571030640668524,
+              "p90": 1.392757660167131,
+              "p95": 1.6713091922005572,
+              "fixed": 2,
+              "lost": 4
+            },
+            "rejected": [
+              "accuracy"
+            ],
+            "cost": 69338
+          },
+          {
+            "id": "prune50-int8",
+            "loss": {
+              "point": 0.5571030640668524,
+              "p90": 1.392757660167131,
+              "p95": 1.6713091922005572,
+              "fixed": 2,
+              "lost": 4
+            },
+            "rejected": [
+              "accuracy"
+            ],
+            "cost": 21118
+          },
+          {
+            "id": "prune75",
+            "loss": {
+              "point": 2.2284122562674096,
+              "p90": 3.6211699164345403,
+              "p95": 3.8997214484679668,
+              "fixed": 2,
+              "lost": 10
+            },
+            "rejected": [
+              "accuracy"
+            ],
+            "cost": 26709
+          },
+          {
+            "id": "prune75-int8",
+            "loss": {
+              "point": 2.2284122562674096,
+              "p90": 3.6211699164345403,
+              "p95": 3.8997214484679668,
+              "fixed": 2,
+              "lost": 10
+            },
+            "rejected": [
+              "accuracy"
+            ],
+            "cost": 9683
+          },
+          {
+            "id": "small",
+            "loss": {
+              "point": 1.6713091922005572,
+              "p90": 2.5069637883008355,
+              "p95": 2.785515320334262,
+              "fixed": 0,
+              "lost": 6
+            },
+            "rejected": [
+              "accuracy"
+            ],
+            "cost": 18607
+          },
+          {
+            "id": "small-int8",
+            "loss": {
+              "point": 1.392757660167131,
+              "p90": 2.2284122562674096,
+              "p95": 2.5069637883008355,
+              "fixed": 0,
+              "lost": 5
+            },
+            "rejected": [
+              "accuracy"
+            ],
+            "cost": 7461
+          }
+        ],
+        "loss_test_pp": 0.0,
+        "breach": false,
+        "saved_pct": 72.38124687104279
+      },
+      "p95": {
+        "winner": "baseline-int8",
+        "rule": "p95",
+        "goal": "bytes",
+        "limits": {},
+        "drop": 1.0,
+        "audit": [
+          {
+            "id": "baseline",
+            "loss": {
+              "point": 0.0,
+              "p90": 0.0,
+              "p95": 0.0,
+              "fixed": 0,
+              "lost": 0
+            },
+            "rejected": [],
+            "cost": 203742
+          },
+          {
+            "id": "baseline-int8",
+            "loss": {
+              "point": 0.0,
+              "p90": 0.0,
+              "p95": 0.0,
+              "fixed": 0,
+              "lost": 0
+            },
+            "rejected": [],
+            "cost": 56271
+          },
+          {
+            "id": "baseline-static",
+            "loss": {
+              "point": 0.0,
+              "p90": 0.0,
+              "p95": 0.0,
+              "fixed": 0,
+              "lost": 0
+            },
+            "rejected": [],
+            "cost": 56759
+          },
+          {
+            "id": "distilled",
+            "loss": {
+              "point": 1.6713091922005572,
+              "p90": 2.5069637883008355,
+              "p95": 2.785515320334262,
+              "fixed": 0,
+              "lost": 6
+            },
+            "rejected": [
+              "accuracy"
+            ],
+            "cost": 18611
+          },
+          {
+            "id": "distilled-int8",
+            "loss": {
+              "point": 1.6713091922005572,
+              "p90": 2.5069637883008355,
+              "p95": 2.785515320334262,
+              "fixed": 0,
+              "lost": 6
+            },
+            "rejected": [
+              "accuracy"
+            ],
+            "cost": 7465
+          },
+          {
+            "id": "prune50",
+            "loss": {
+              "point": 0.5571030640668524,
+              "p90": 1.392757660167131,
+              "p95": 1.6713091922005572,
+              "fixed": 2,
+              "lost": 4
+            },
+            "rejected": [
+              "accuracy"
+            ],
+            "cost": 69338
+          },
+          {
+            "id": "prune50-int8",
+            "loss": {
+              "point": 0.5571030640668524,
+              "p90": 1.392757660167131,
+              "p95": 1.6713091922005572,
+              "fixed": 2,
+              "lost": 4
+            },
+            "rejected": [
+              "accuracy"
+            ],
+            "cost": 21118
+          },
+          {
+            "id": "prune75",
+            "loss": {
+              "point": 2.2284122562674096,
+              "p90": 3.6211699164345403,
+              "p95": 3.8997214484679668,
+              "fixed": 2,
+              "lost": 10
+            },
+            "rejected": [
+              "accuracy"
+            ],
+            "cost": 26709
+          },
+          {
+            "id": "prune75-int8",
+            "loss": {
+              "point": 2.2284122562674096,
+              "p90": 3.6211699164345403,
+              "p95": 3.8997214484679668,
+              "fixed": 2,
+              "lost": 10
+            },
+            "rejected": [
+              "accuracy"
+            ],
+            "cost": 9683
+          },
+          {
+            "id": "small",
+            "loss": {
+              "point": 1.6713091922005572,
+              "p90": 2.5069637883008355,
+              "p95": 2.785515320334262,
+              "fixed": 0,
+              "lost": 6
+            },
+            "rejected": [
+              "accuracy"
+            ],
+            "cost": 18607
+          },
+          {
+            "id": "small-int8",
+            "loss": {
+              "point": 1.392757660167131,
+              "p90": 2.2284122562674096,
+              "p95": 2.5069637883008355,
+              "fixed": 0,
+              "lost": 5
+            },
+            "rejected": [
+              "accuracy"
+            ],
+            "cost": 7461
+          }
+        ],
+        "loss_test_pp": 0.0,
+        "breach": false,
+        "saved_pct": 72.38124687104279
+      }
+    },
+    "seed73": {
+      "point": {
+        "winner": "baseline-int8",
+        "rule": "point",
+        "goal": "bytes",
+        "limits": {},
+        "drop": 1.0,
+        "audit": [
+          {
+            "id": "baseline",
+            "loss": {
+              "point": 0.0,
+              "p90": 0.0,
+              "p95": 0.0,
+              "fixed": 0,
+              "lost": 0
+            },
+            "rejected": [],
+            "cost": 203742
+          },
+          {
+            "id": "baseline-int8",
+            "loss": {
+              "point": 0.0,
+              "p90": 0.0,
+              "p95": 0.0,
+              "fixed": 0,
+              "lost": 0
+            },
+            "rejected": [],
+            "cost": 56271
+          },
+          {
+            "id": "baseline-static",
+            "loss": {
+              "point": 0.0,
+              "p90": 0.0,
+              "p95": 0.0,
+              "fixed": 0,
+              "lost": 0
+            },
+            "rejected": [],
+            "cost": 56759
+          },
+          {
+            "id": "distilled",
+            "loss": {
+              "point": 1.6713091922005572,
+              "p90": 2.5069637883008355,
+              "p95": 2.785515320334262,
+              "fixed": 0,
+              "lost": 6
+            },
+            "rejected": [
+              "accuracy"
+            ],
+            "cost": 18611
+          },
+          {
+            "id": "distilled-int8",
+            "loss": {
+              "point": 1.6713091922005572,
+              "p90": 2.5069637883008355,
+              "p95": 2.785515320334262,
+              "fixed": 0,
+              "lost": 6
+            },
+            "rejected": [
+              "accuracy"
+            ],
+            "cost": 7465
+          },
+          {
+            "id": "prune50",
+            "loss": {
+              "point": 1.1142061281337048,
+              "p90": 1.9498607242339834,
+              "p95": 2.2284122562674096,
+              "fixed": 0,
+              "lost": 4
+            },
+            "rejected": [
+              "accuracy"
+            ],
+            "cost": 69338
+          },
+          {
+            "id": "prune50-int8",
+            "loss": {
+              "point": 1.392757660167131,
+              "p90": 2.2284122562674096,
+              "p95": 2.5069637883008355,
+              "fixed": 0,
+              "lost": 5
+            },
+            "rejected": [
+              "accuracy"
+            ],
+            "cost": 21118
+          },
+          {
+            "id": "prune75",
+            "loss": {
+              "point": 1.9498607242339834,
+              "p90": 3.064066852367688,
+              "p95": 3.3426183844011144,
+              "fixed": 1,
+              "lost": 8
+            },
+            "rejected": [
+              "accuracy"
+            ],
+            "cost": 26709
+          },
+          {
+            "id": "prune75-int8",
+            "loss": {
+              "point": 1.9498607242339834,
+              "p90": 3.064066852367688,
+              "p95": 3.3426183844011144,
+              "fixed": 1,
+              "lost": 8
+            },
+            "rejected": [
+              "accuracy"
+            ],
+            "cost": 9683
+          },
+          {
+            "id": "small",
+            "loss": {
+              "point": 1.1142061281337048,
+              "p90": 1.9498607242339834,
+              "p95": 2.2284122562674096,
+              "fixed": 0,
+              "lost": 4
+            },
+            "rejected": [
+              "accuracy"
+            ],
+            "cost": 18607
+          },
+          {
+            "id": "small-int8",
+            "loss": {
+              "point": 1.1142061281337048,
+              "p90": 1.9498607242339834,
+              "p95": 2.2284122562674096,
+              "fixed": 0,
+              "lost": 4
+            },
+            "rejected": [
+              "accuracy"
+            ],
+            "cost": 7461
+          }
+        ],
+        "loss_test_pp": 0.2777777777777778,
+        "breach": false,
+        "saved_pct": 72.38124687104279
+      },
+      "p90": {
+        "winner": "baseline-int8",
+        "rule": "p90",
+        "goal": "bytes",
+        "limits": {},
+        "drop": 1.0,
+        "audit": [
+          {
+            "id": "baseline",
+            "loss": {
+              "point": 0.0,
+              "p90": 0.0,
+              "p95": 0.0,
+              "fixed": 0,
+              "lost": 0
+            },
+            "rejected": [],
+            "cost": 203742
+          },
+          {
+            "id": "baseline-int8",
+            "loss": {
+              "point": 0.0,
+              "p90": 0.0,
+              "p95": 0.0,
+              "fixed": 0,
+              "lost": 0
+            },
+            "rejected": [],
+            "cost": 56271
+          },
+          {
+            "id": "baseline-static",
+            "loss": {
+              "point": 0.0,
+              "p90": 0.0,
+              "p95": 0.0,
+              "fixed": 0,
+              "lost": 0
+            },
+            "rejected": [],
+            "cost": 56759
+          },
+          {
+            "id": "distilled",
+            "loss": {
+              "point": 1.6713091922005572,
+              "p90": 2.5069637883008355,
+              "p95": 2.785515320334262,
+              "fixed": 0,
+              "lost": 6
+            },
+            "rejected": [
+              "accuracy"
+            ],
+            "cost": 18611
+          },
+          {
+            "id": "distilled-int8",
+            "loss": {
+              "point": 1.6713091922005572,
+              "p90": 2.5069637883008355,
+              "p95": 2.785515320334262,
+              "fixed": 0,
+              "lost": 6
+            },
+            "rejected": [
+              "accuracy"
+            ],
+            "cost": 7465
+          },
+          {
+            "id": "prune50",
+            "loss": {
+              "point": 1.1142061281337048,
+              "p90": 1.9498607242339834,
+              "p95": 2.2284122562674096,
+              "fixed": 0,
+              "lost": 4
+            },
+            "rejected": [
+              "accuracy"
+            ],
+            "cost": 69338
+          },
+          {
+            "id": "prune50-int8",
+            "loss": {
+              "point": 1.392757660167131,
+              "p90": 2.2284122562674096,
+              "p95": 2.5069637883008355,
+              "fixed": 0,
+              "lost": 5
+            },
+            "rejected": [
+              "accuracy"
+            ],
+            "cost": 21118
+          },
+          {
+            "id": "prune75",
+            "loss": {
+              "point": 1.9498607242339834,
+              "p90": 3.064066852367688,
+              "p95": 3.3426183844011144,
+              "fixed": 1,
+              "lost": 8
+            },
+            "rejected": [
+              "accuracy"
+            ],
+            "cost": 26709
+          },
+          {
+            "id": "prune75-int8",
+            "loss": {
+              "point": 1.9498607242339834,
+              "p90": 3.064066852367688,
+              "p95": 3.3426183844011144,
+              "fixed": 1,
+              "lost": 8
+            },
+            "rejected": [
+              "accuracy"
+            ],
+            "cost": 9683
+          },
+          {
+            "id": "small",
+            "loss": {
+              "point": 1.1142061281337048,
+              "p90": 1.9498607242339834,
+              "p95": 2.2284122562674096,
+              "fixed": 0,
+              "lost": 4
+            },
+            "rejected": [
+              "accuracy"
+            ],
+            "cost": 18607
+          },
+          {
+            "id": "small-int8",
+            "loss": {
+              "point": 1.1142061281337048,
+              "p90": 1.9498607242339834,
+              "p95": 2.2284122562674096,
+              "fixed": 0,
+              "lost": 4
+            },
+            "rejected": [
+              "accuracy"
+            ],
+            "cost": 7461
+          }
+        ],
+        "loss_test_pp": 0.2777777777777778,
+        "breach": false,
+        "saved_pct": 72.38124687104279
+      },
+      "p95": {
+        "winner": "baseline-int8",
+        "rule": "p95",
+        "goal": "bytes",
+        "limits": {},
+        "drop": 1.0,
+        "audit": [
+          {
+            "id": "baseline",
+            "loss": {
+              "point": 0.0,
+              "p90": 0.0,
+              "p95": 0.0,
+              "fixed": 0,
+              "lost": 0
+            },
+            "rejected": [],
+            "cost": 203742
+          },
+          {
+            "id": "baseline-int8",
+            "loss": {
+              "point": 0.0,
+              "p90": 0.0,
+              "p95": 0.0,
+              "fixed": 0,
+              "lost": 0
+            },
+            "rejected": [],
+            "cost": 56271
+          },
+          {
+            "id": "baseline-static",
+            "loss": {
+              "point": 0.0,
+              "p90": 0.0,
+              "p95": 0.0,
+              "fixed": 0,
+              "lost": 0
+            },
+            "rejected": [],
+            "cost": 56759
+          },
+          {
+            "id": "distilled",
+            "loss": {
+              "point": 1.6713091922005572,
+              "p90": 2.5069637883008355,
+              "p95": 2.785515320334262,
+              "fixed": 0,
+              "lost": 6
+            },
+            "rejected": [
+              "accuracy"
+            ],
+            "cost": 18611
+          },
+          {
+            "id": "distilled-int8",
+            "loss": {
+              "point": 1.6713091922005572,
+              "p90": 2.5069637883008355,
+              "p95": 2.785515320334262,
+              "fixed": 0,
+              "lost": 6
+            },
+            "rejected": [
+              "accuracy"
+            ],
+            "cost": 7465
+          },
+          {
+            "id": "prune50",
+            "loss": {
+              "point": 1.1142061281337048,
+              "p90": 1.9498607242339834,
+              "p95": 2.2284122562674096,
+              "fixed": 0,
+              "lost": 4
+            },
+            "rejected": [
+              "accuracy"
+            ],
+            "cost": 69338
+          },
+          {
+            "id": "prune50-int8",
+            "loss": {
+              "point": 1.392757660167131,
+              "p90": 2.2284122562674096,
+              "p95": 2.5069637883008355,
+              "fixed": 0,
+              "lost": 5
+            },
+            "rejected": [
+              "accuracy"
+            ],
+            "cost": 21118
+          },
+          {
+            "id": "prune75",
+            "loss": {
+              "point": 1.9498607242339834,
+              "p90": 3.064066852367688,
+              "p95": 3.3426183844011144,
+              "fixed": 1,
+              "lost": 8
+            },
+            "rejected": [
+              "accuracy"
+            ],
+            "cost": 26709
+          },
+          {
+            "id": "prune75-int8",
+            "loss": {
+              "point": 1.9498607242339834,
+              "p90": 3.064066852367688,
+              "p95": 3.3426183844011144,
+              "fixed": 1,
+              "lost": 8
+            },
+            "rejected": [
+              "accuracy"
+            ],
+            "cost": 9683
+          },
+          {
+            "id": "small",
+            "loss": {
+              "point": 1.1142061281337048,
+              "p90": 1.9498607242339834,
+              "p95": 2.2284122562674096,
+              "fixed": 0,
+              "lost": 4
+            },
+            "rejected": [
+              "accuracy"
+            ],
+            "cost": 18607
+          },
+          {
+            "id": "small-int8",
+            "loss": {
+              "point": 1.1142061281337048,
+              "p90": 1.9498607242339834,
+              "p95": 2.2284122562674096,
+              "fixed": 0,
+              "lost": 4
+            },
+            "rejected": [
+              "accuracy"
+            ],
+            "cost": 7461
+          }
+        ],
+        "loss_test_pp": 0.2777777777777778,
+        "breach": false,
+        "saved_pct": 72.38124687104279
+      }
+    },
+    "seed101": {
+      "point": {
+        "winner": "prune50-int8",
+        "rule": "point",
+        "goal": "bytes",
+        "limits": {},
+        "drop": 1.0,
+        "audit": [
+          {
+            "id": "baseline",
+            "loss": {
+              "point": 0.0,
+              "p90": 0.0,
+              "p95": 0.0,
+              "fixed": 0,
+              "lost": 0
+            },
+            "rejected": [],
+            "cost": 203742
+          },
+          {
+            "id": "baseline-int8",
+            "loss": {
+              "point": 0.0,
+              "p90": 0.0,
+              "p95": 0.0,
+              "fixed": 0,
+              "lost": 0
+            },
+            "rejected": [],
+            "cost": 56271
+          },
+          {
+            "id": "baseline-static",
+            "loss": {
+              "point": 0.0,
+              "p90": 0.0,
+              "p95": 0.0,
+              "fixed": 0,
+              "lost": 0
+            },
+            "rejected": [],
+            "cost": 56759
+          },
+          {
+            "id": "distilled",
+            "loss": {
+              "point": 1.9498607242339834,
+              "p90": 3.064066852367688,
+              "p95": 3.6211699164345403,
+              "fixed": 2,
+              "lost": 9
+            },
+            "rejected": [
+              "accuracy"
+            ],
+            "cost": 18611
+          },
+          {
+            "id": "distilled-int8",
+            "loss": {
+              "point": 2.5069637883008355,
+              "p90": 3.8997214484679668,
+              "p95": 4.178272980501393,
+              "fixed": 2,
+              "lost": 11
+            },
+            "rejected": [
+              "accuracy"
+            ],
+            "cost": 7465
+          },
+          {
+            "id": "prune50",
+            "loss": {
+              "point": 0.5571030640668524,
+              "p90": 1.392757660167131,
+              "p95": 1.6713091922005572,
+              "fixed": 2,
+              "lost": 4
+            },
+            "rejected": [],
+            "cost": 69338
+          },
+          {
+            "id": "prune50-int8",
+            "loss": {
+              "point": 0.8356545961002786,
+              "p90": 1.6713091922005572,
+              "p95": 1.9498607242339834,
+              "fixed": 2,
+              "lost": 5
+            },
+            "rejected": [],
+            "cost": 21118
+          },
+          {
+            "id": "prune75",
+            "loss": {
+              "point": 3.3426183844011144,
+              "p90": 4.735376044568246,
+              "p95": 5.013927576601671,
+              "fixed": 1,
+              "lost": 13
+            },
+            "rejected": [
+              "accuracy"
+            ],
+            "cost": 26709
+          },
+          {
+            "id": "prune75-int8",
+            "loss": {
+              "point": 3.3426183844011144,
+              "p90": 4.735376044568246,
+              "p95": 5.013927576601671,
+              "fixed": 1,
+              "lost": 13
+            },
+            "rejected": [
+              "accuracy"
+            ],
+            "cost": 9683
+          },
+          {
+            "id": "small",
+            "loss": {
+              "point": 1.392757660167131,
+              "p90": 2.5069637883008355,
+              "p95": 2.785515320334262,
+              "fixed": 2,
+              "lost": 7
+            },
+            "rejected": [
+              "accuracy"
+            ],
+            "cost": 18607
+          },
+          {
+            "id": "small-int8",
+            "loss": {
+              "point": 1.392757660167131,
+              "p90": 2.5069637883008355,
+              "p95": 2.785515320334262,
+              "fixed": 2,
+              "lost": 7
+            },
+            "rejected": [
+              "accuracy"
+            ],
+            "cost": 7461
+          }
+        ],
+        "loss_test_pp": -0.5555555555555556,
+        "breach": false,
+        "saved_pct": 89.63493045125698
+      },
+      "p90": {
+        "winner": "baseline-int8",
+        "rule": "p90",
+        "goal": "bytes",
+        "limits": {},
+        "drop": 1.0,
+        "audit": [
+          {
+            "id": "baseline",
+            "loss": {
+              "point": 0.0,
+              "p90": 0.0,
+              "p95": 0.0,
+              "fixed": 0,
+              "lost": 0
+            },
+            "rejected": [],
+            "cost": 203742
+          },
+          {
+            "id": "baseline-int8",
+            "loss": {
+              "point": 0.0,
+              "p90": 0.0,
+              "p95": 0.0,
+              "fixed": 0,
+              "lost": 0
+            },
+            "rejected": [],
+            "cost": 56271
+          },
+          {
+            "id": "baseline-static",
+            "loss": {
+              "point": 0.0,
+              "p90": 0.0,
+              "p95": 0.0,
+              "fixed": 0,
+              "lost": 0
+            },
+            "rejected": [],
+            "cost": 56759
+          },
+          {
+            "id": "distilled",
+            "loss": {
+              "point": 1.9498607242339834,
+              "p90": 3.064066852367688,
+              "p95": 3.6211699164345403,
+              "fixed": 2,
+              "lost": 9
+            },
+            "rejected": [
+              "accuracy"
+            ],
+            "cost": 18611
+          },
+          {
+            "id": "distilled-int8",
+            "loss": {
+              "point": 2.5069637883008355,
+              "p90": 3.8997214484679668,
+              "p95": 4.178272980501393,
+              "fixed": 2,
+              "lost": 11
+            },
+            "rejected": [
+              "accuracy"
+            ],
+            "cost": 7465
+          },
+          {
+            "id": "prune50",
+            "loss": {
+              "point": 0.5571030640668524,
+              "p90": 1.392757660167131,
+              "p95": 1.6713091922005572,
+              "fixed": 2,
+              "lost": 4
+            },
+            "rejected": [
+              "accuracy"
+            ],
+            "cost": 69338
+          },
+          {
+            "id": "prune50-int8",
+            "loss": {
+              "point": 0.8356545961002786,
+              "p90": 1.6713091922005572,
+              "p95": 1.9498607242339834,
+              "fixed": 2,
+              "lost": 5
+            },
+            "rejected": [
+              "accuracy"
+            ],
+            "cost": 21118
+          },
+          {
+            "id": "prune75",
+            "loss": {
+              "point": 3.3426183844011144,
+              "p90": 4.735376044568246,
+              "p95": 5.013927576601671,
+              "fixed": 1,
+              "lost": 13
+            },
+            "rejected": [
+              "accuracy"
+            ],
+            "cost": 26709
+          },
+          {
+            "id": "prune75-int8",
+            "loss": {
+              "point": 3.3426183844011144,
+              "p90": 4.735376044568246,
+              "p95": 5.013927576601671,
+              "fixed": 1,
+              "lost": 13
+            },
+            "rejected": [
+              "accuracy"
+            ],
+            "cost": 9683
+          },
+          {
+            "id": "small",
+            "loss": {
+              "point": 1.392757660167131,
+              "p90": 2.5069637883008355,
+              "p95": 2.785515320334262,
+              "fixed": 2,
+              "lost": 7
+            },
+            "rejected": [
+              "accuracy"
+            ],
+            "cost": 18607
+          },
+          {
+            "id": "small-int8",
+            "loss": {
+              "point": 1.392757660167131,
+              "p90": 2.5069637883008355,
+              "p95": 2.785515320334262,
+              "fixed": 2,
+              "lost": 7
+            },
+            "rejected": [
+              "accuracy"
+            ],
+            "cost": 7461
+          }
+        ],
+        "loss_test_pp": 0.0,
+        "breach": false,
+        "saved_pct": 72.38124687104279
+      },
+      "p95": {
+        "winner": "baseline-int8",
+        "rule": "p95",
+        "goal": "bytes",
+        "limits": {},
+        "drop": 1.0,
+        "audit": [
+          {
+            "id": "baseline",
+            "loss": {
+              "point": 0.0,
+              "p90": 0.0,
+              "p95": 0.0,
+              "fixed": 0,
+              "lost": 0
+            },
+            "rejected": [],
+            "cost": 203742
+          },
+          {
+            "id": "baseline-int8",
+            "loss": {
+              "point": 0.0,
+              "p90": 0.0,
+              "p95": 0.0,
+              "fixed": 0,
+              "lost": 0
+            },
+            "rejected": [],
+            "cost": 56271
+          },
+          {
+            "id": "baseline-static",
+            "loss": {
+              "point": 0.0,
+              "p90": 0.0,
+              "p95": 0.0,
+              "fixed": 0,
+              "lost": 0
+            },
+            "rejected": [],
+            "cost": 56759
+          },
+          {
+            "id": "distilled",
+            "loss": {
+              "point": 1.9498607242339834,
+              "p90": 3.064066852367688,
+              "p95": 3.6211699164345403,
+              "fixed": 2,
+              "lost": 9
+            },
+            "rejected": [
+              "accuracy"
+            ],
+            "cost": 18611
+          },
+          {
+            "id": "distilled-int8",
+            "loss": {
+              "point": 2.5069637883008355,
+              "p90": 3.8997214484679668,
+              "p95": 4.178272980501393,
+              "fixed": 2,
+              "lost": 11
+            },
+            "rejected": [
+              "accuracy"
+            ],
+            "cost": 7465
+          },
+          {
+            "id": "prune50",
+            "loss": {
+              "point": 0.5571030640668524,
+              "p90": 1.392757660167131,
+              "p95": 1.6713091922005572,
+              "fixed": 2,
+              "lost": 4
+            },
+            "rejected": [
+              "accuracy"
+            ],
+            "cost": 69338
+          },
+          {
+            "id": "prune50-int8",
+            "loss": {
+              "point": 0.8356545961002786,
+              "p90": 1.6713091922005572,
+              "p95": 1.9498607242339834,
+              "fixed": 2,
+              "lost": 5
+            },
+            "rejected": [
+              "accuracy"
+            ],
+            "cost": 21118
+          },
+          {
+            "id": "prune75",
+            "loss": {
+              "point": 3.3426183844011144,
+              "p90": 4.735376044568246,
+              "p95": 5.013927576601671,
+              "fixed": 1,
+              "lost": 13
+            },
+            "rejected": [
+              "accuracy"
+            ],
+            "cost": 26709
+          },
+          {
+            "id": "prune75-int8",
+            "loss": {
+              "point": 3.3426183844011144,
+              "p90": 4.735376044568246,
+              "p95": 5.013927576601671,
+              "fixed": 1,
+              "lost": 13
+            },
+            "rejected": [
+              "accuracy"
+            ],
+            "cost": 9683
+          },
+          {
+            "id": "small",
+            "loss": {
+              "point": 1.392757660167131,
+              "p90": 2.5069637883008355,
+              "p95": 2.785515320334262,
+              "fixed": 2,
+              "lost": 7
+            },
+            "rejected": [
+              "accuracy"
+            ],
+            "cost": 18607
+          },
+          {
+            "id": "small-int8",
+            "loss": {
+              "point": 1.392757660167131,
+              "p90": 2.5069637883008355,
+              "p95": 2.785515320334262,
+              "fixed": 2,
+              "lost": 7
+            },
+            "rejected": [
+              "accuracy"
+            ],
+            "cost": 7461
+          }
+        ],
+        "loss_test_pp": 0.0,
+        "breach": false,
+        "saved_pct": 72.38124687104279
+      }
+    }
+  },
+  "vision": {
+    "point": {
+      "winner": "resnet-int8",
+      "rule": "point",
+      "goal": "bytes",
+      "limits": {},
+      "drop": 1.0,
+      "audit": [
+        {
+          "id": "mobile-fp32",
+          "loss": {
+            "point": 2.5,
+            "p90": 5.0,
+            "p95": 6.25,
+            "fixed": 0,
+            "lost": 2
+          },
+          "rejected": [
+            "accuracy"
+          ],
+          "cost": 6211071
+        },
+        {
+          "id": "mobile-int8",
+          "loss": {
+            "point": 46.25,
+            "p90": 53.75,
+            "p95": 55.0,
+            "fixed": 0,
+            "lost": 37
+          },
+          "rejected": [
+            "accuracy"
+          ],
+          "cost": 1825963
+        },
+        {
+          "id": "mobile-linear8",
+          "loss": {
+            "point": 2.5,
+            "p90": 5.0,
+            "p95": 6.25,
+            "fixed": 0,
+            "lost": 2
+          },
+          "rejected": [
+            "accuracy"
+          ],
+          "cost": 4437761
+        },
+        {
+          "id": "resnet-fp32",
+          "loss": {
+            "point": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "fixed": 0,
+            "lost": 0
+          },
+          "rejected": [],
+          "cost": 44788171
+        },
+        {
+          "id": "resnet-int8",
+          "loss": {
+            "point": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "fixed": 0,
+            "lost": 0
+          },
+          "rejected": [],
+          "cost": 11307895
+        },
+        {
+          "id": "vit-fp32",
+          "loss": {
+            "point": -1.25,
+            "p90": 0.0,
+            "p95": 0.0,
+            "fixed": 1,
+            "lost": 0
+          },
+          "rejected": [],
+          "cost": 343259565
+        },
+        {
+          "id": "vit-int8",
+          "loss": {
+            "point": -1.25,
+            "p90": 0.0,
+            "p95": 0.0,
+            "fixed": 1,
+            "lost": 0
+          },
+          "rejected": [],
+          "cost": 173405051
+        }
+      ],
+      "loss_test_pp": 0.0,
+      "breach": false,
+      "saved_pct": 74.75249659112
+    },
+    "p90": {
+      "winner": "resnet-int8",
+      "rule": "p90",
+      "goal": "bytes",
+      "limits": {},
+      "drop": 1.0,
+      "audit": [
+        {
+          "id": "mobile-fp32",
+          "loss": {
+            "point": 2.5,
+            "p90": 5.0,
+            "p95": 6.25,
+            "fixed": 0,
+            "lost": 2
+          },
+          "rejected": [
+            "accuracy"
+          ],
+          "cost": 6211071
+        },
+        {
+          "id": "mobile-int8",
+          "loss": {
+            "point": 46.25,
+            "p90": 53.75,
+            "p95": 55.0,
+            "fixed": 0,
+            "lost": 37
+          },
+          "rejected": [
+            "accuracy"
+          ],
+          "cost": 1825963
+        },
+        {
+          "id": "mobile-linear8",
+          "loss": {
+            "point": 2.5,
+            "p90": 5.0,
+            "p95": 6.25,
+            "fixed": 0,
+            "lost": 2
+          },
+          "rejected": [
+            "accuracy"
+          ],
+          "cost": 4437761
+        },
+        {
+          "id": "resnet-fp32",
+          "loss": {
+            "point": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "fixed": 0,
+            "lost": 0
+          },
+          "rejected": [],
+          "cost": 44788171
+        },
+        {
+          "id": "resnet-int8",
+          "loss": {
+            "point": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "fixed": 0,
+            "lost": 0
+          },
+          "rejected": [],
+          "cost": 11307895
+        },
+        {
+          "id": "vit-fp32",
+          "loss": {
+            "point": -1.25,
+            "p90": 0.0,
+            "p95": 0.0,
+            "fixed": 1,
+            "lost": 0
+          },
+          "rejected": [],
+          "cost": 343259565
+        },
+        {
+          "id": "vit-int8",
+          "loss": {
+            "point": -1.25,
+            "p90": 0.0,
+            "p95": 0.0,
+            "fixed": 1,
+            "lost": 0
+          },
+          "rejected": [],
+          "cost": 173405051
+        }
+      ],
+      "loss_test_pp": 0.0,
+      "breach": false,
+      "saved_pct": 74.75249659112
+    },
+    "p95": {
+      "winner": "resnet-int8",
+      "rule": "p95",
+      "goal": "bytes",
+      "limits": {},
+      "drop": 1.0,
+      "audit": [
+        {
+          "id": "mobile-fp32",
+          "loss": {
+            "point": 2.5,
+            "p90": 5.0,
+            "p95": 6.25,
+            "fixed": 0,
+            "lost": 2
+          },
+          "rejected": [
+            "accuracy"
+          ],
+          "cost": 6211071
+        },
+        {
+          "id": "mobile-int8",
+          "loss": {
+            "point": 46.25,
+            "p90": 53.75,
+            "p95": 55.0,
+            "fixed": 0,
+            "lost": 37
+          },
+          "rejected": [
+            "accuracy"
+          ],
+          "cost": 1825963
+        },
+        {
+          "id": "mobile-linear8",
+          "loss": {
+            "point": 2.5,
+            "p90": 5.0,
+            "p95": 6.25,
+            "fixed": 0,
+            "lost": 2
+          },
+          "rejected": [
+            "accuracy"
+          ],
+          "cost": 4437761
+        },
+        {
+          "id": "resnet-fp32",
+          "loss": {
+            "point": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "fixed": 0,
+            "lost": 0
+          },
+          "rejected": [],
+          "cost": 44788171
+        },
+        {
+          "id": "resnet-int8",
+          "loss": {
+            "point": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "fixed": 0,
+            "lost": 0
+          },
+          "rejected": [],
+          "cost": 11307895
+        },
+        {
+          "id": "vit-fp32",
+          "loss": {
+            "point": -1.25,
+            "p90": 0.0,
+            "p95": 0.0,
+            "fixed": 1,
+            "lost": 0
+          },
+          "rejected": [],
+          "cost": 343259565
+        },
+        {
+          "id": "vit-int8",
+          "loss": {
+            "point": -1.25,
+            "p90": 0.0,
+            "p95": 0.0,
+            "fixed": 1,
+            "lost": 0
+          },
+          "rejected": [],
+          "cost": 173405051
+        }
+      ],
+      "loss_test_pp": 0.0,
+      "breach": false,
+      "saved_pct": 74.75249659112
+    }
+  }
+}
