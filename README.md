@@ -2,9 +2,17 @@
 
 **Which AI model fits on your device?** EdgeForge benchmarks ONNX classifiers on your hardware and selects the smallest, fastest or most accurate model that meets your limits.
 
+**[Explore the vision study](https://pratikeyyy.github.io/EdgeForge/vision.html)** · [Research code and data](research/README.md) · [Working paper](research/EdgeForge-Study.pdf) · [GPU replication notebook](research/GPU.ipynb)
+
 **[Open the live demo](https://pratikeyyy.github.io/EdgeForge/)** · [Download the offline demo](https://github.com/pratikeyyy/EdgeForge/raw/refs/heads/main/runs/digits/index.html) · [60-second walkthrough](docs/media/walkthrough.mp4) · [Beginner’s guide](docs/GUIDE.md) · [Experiment results](docs/STUDY.md)
 
 [![EdgeForge dashboard comparing 11 models under a validation accuracy budget](docs/media/dashboard.png)](https://pratikeyyy.github.io/EdgeForge/)
+
+## When does compression cost too much accuracy?
+
+A new [vision experiment](research/PAPER.md) compares seven PyTorch configurations on 153 ant and bee photos. ResNet-18 static INT8 retained 147 correct answers and reduced median CPU latency from 15.16 to 4.11 ms on the measurement host. Static INT8 on MobileNetV3-Small dropped from 144 to 73 correct. Applying quantization only to its linear layers recovered the original count.
+
+The companion selector resamples paired validation outcomes. In a retrospective analysis of five digit splits, its 95th-percentile rule reduced observed test-budget violations from two to zero while mean file savings fell from 88.87% to 75.83%. The same splits helped motivate this rule. Independent replication is still needed.
 
 ## Can a 199 KiB digit reader fit in 10 KiB?
 
