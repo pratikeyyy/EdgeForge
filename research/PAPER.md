@@ -1,7 +1,7 @@
 # Choosing smaller classifiers under an accuracy budget
 ## A paired validation study of model compression on digits and photographs
 ### Abstract
-How much storage should a developer trade for a lower risk of losing accuracy? We evaluate a selection rule that uses paired validation predictions instead of only the difference between two accuracy scores. Across five overlapping splits of handwritten digits, a point estimate saved 88.87% of model bytes on average but exceeded a one percentage point test-loss target twice. A 95th-percentile bootstrap rule saved 75.83% and exceeded the target on none of these splits. A separate transfer-learning experiment compared seven configurations on ant and bee photographs. Quantized ResNet-18 retained 147 of 153 correct predictions by count, while static quantization of MobileNetV3-Small reduced its score from 144 to 73. These exploratory observations motivate independent evaluation of validation uncertainty and conversion failures.
+How much storage should a developer trade for a lower risk of losing accuracy? We evaluate a selection rule that uses paired validation predictions instead of only the difference between two accuracy scores. Across five overlapping splits of handwritten digits, a point estimate saved 88.87% of model bytes on average but exceeded a one percentage point test-loss target twice. A 95th-percentile bootstrap rule saved 75.83% and exceeded the target on none of these splits. A separate transfer-learning experiment compared seven configurations on ant and bee photographs. Quantized ResNet-18 retained 147 of 153 correct predictions by count, while static quantization of MobileNetV3-Small reduced its score from 144 to 73. On an RTX 3050 A Laptop GPU, FP16 preserved all observed FP32 decisions across three backbones. Median board energy per call fell by 27-46% while median latency rose by 13-43% in one session. These exploratory observations motivate independent evaluation of validation uncertainty and conversion failures.
 ### 1. Motivation
 An accuracy allowance set on validation data does not ensure the same result on unseen inputs. Two candidates can have equal validation accuracy while disagreeing on many individual cases. Replacing aggregate comparisons with paired outcomes allows a selector to account for this difference. The practical question is whether a more cautious rule can reduce observed budget violations at an acceptable storage cost.
 ### 2. Related work
@@ -24,6 +24,7 @@ The digit results informed the design of this follow-up. Split overlap and prior
 ### 7. Storage and validation uncertainty
 Mean savings and test loss are computed relative to the reference in each run. A breach is a test accuracy loss strictly above one percentage point. The last column counts breaches over the five digit splits.
 |Selector|Mean saving|Mean test loss|Breaches|
+|---|---:|---:|---:|
 |Point estimate|88.87%|0.556 pp|2 / 5|
 |Bootstrap 90th|76.08%|0.278 pp|1 / 5|
 |Bootstrap 95th|75.83%|0.111 pp|0 / 5|
@@ -31,6 +32,7 @@ The 95th-percentile rule chose the dynamically quantized reference four times an
 ### 8. Transfer learning on photographs
 We fit binary logistic heads on frozen ImageNet features from ResNet-18 [5], MobileNetV3-Small [6] and ViT-B/16 [7]. The PyTorch hymenoptera archive [8] supplied 244 training images. We allocated 164 to fitting and 80 to validation with stratified seed 42. The 153 supplied validation images serve as the final evaluation set. We used each model’s V1 weight transforms and logistic regression with C = 1. Static x86 FX quantization used 64 fitting inputs. Dynamic linear conversion was used for ViT and as an exploratory MobileNet follow-up.
 |Configuration|MiB|Val / 80|Test / 153|p50 ms|p95 ms|
+|---|---:|---:|---:|---:|---:|
 |Mobile FP32|5.92|77|144|4.27|5.64|
 |Mobile static INT8|1.74|42|73|5.73|10.89|
 |Mobile linear INT8|4.23|77|144|7.14|9.61|
@@ -43,7 +45,7 @@ All three rules chose ResNet INT8 using ResNet FP32 as the reference. The two Vi
 # Interpretation and next experiment
 ### 9. Measurements and limitations
 The vision study used an AMD EPYC 9V74 CPU, four PyTorch threads, Python 3.12, torch 2.8.0+cpu and torchvision 0.23.0+cpu. Files are serialized state dictionaries. Accuracy used batches of up to eight, while latency used 12 warm-ups and 100 timed batch-one calls per candidate on preprocessed inputs. Dynamic quantization can depend on batch composition. It is important to remeasure accuracy at the deployment batch size. These CPU measurements exclude image decoding and model loading.
-The smaller static MobileNet lost 71 correct decisions. A follow-up using dynamic linear quantization recovered the FP32 count but was slower in this run. We did not isolate which layer caused the failure. The follow-up was selected after observing the failure. Host sharing, including overlapping work during the follow-up, fixed candidate order and limited repetitions make timing differences descriptive. Energy, GPU performance and VRAM remain unmeasured.
+The smaller static MobileNet lost 71 correct decisions. A follow-up using dynamic linear quantization recovered the FP32 count but was slower in this run. We did not isolate which layer caused the failure. The follow-up was selected after observing the failure. Host sharing, including overlapping work during the follow-up, fixed candidate order and limited repetitions make timing differences descriptive. Appendix B reports the separate CUDA experiment.
 ### 10. Replication proposal and conclusion
 Freeze the rule and budgets before opening a fresh holdout. Use writer-disjoint digits and an external photo dataset. Compare fixed INT8, the reference, point selection and paired resampling with identical candidate sets. Randomize execution order across at least five sessions per device. Record paired error rates, abstentions, file size, latency and energy where available. Test whether the observed reduction in breaches persists after accounting for selection over multiple candidates.
 The result worth replicating is a trade-off. More cautious selection saved about 13 percentage points less storage while avoiding two observed digit breaches. A larger independent evaluation is needed before making operational reliability claims.
@@ -76,7 +78,26 @@ ResNet static INT8 matched all 153 FP32 test predictions, including six shared e
 
 ### Why the validation rule needs another test
 Both ViT variants classified all 80 validation images correctly. Resampling those pairs always yields zero observed loss. On the test split, compression introduced three errors and fixed none, a 1.96 percentage point drop relative to ViT FP32. This comparison uses a different reference from the deployment selector, which compares every model with ResNet FP32.
-These retrospective comparisons use the previously reported CPU run. They provide no measurements of GPU performance or power. A separate CUDA run should compare FP16 with FP32 on the same device and report missing energy counters explicitly.
+Appendix B evaluates a different conversion on the same photos. The repeated images provide no independent test of generalization.
 
 ### Reproduction
 Run python research/paired_report.py research/results from the repository root. The report uses recorded labels, predictions and timings. No model retraining is required.
+---
+# Appendix B. Inference on a 4 GB GPU
+### Protocol and hardware
+On 12 December 2026 we ran the three frozen backbones from Section 8 on an NVIDIA GeForce RTX 3050 A Laptop GPU (4,094 MiB, 35 W cap). Windows used Balanced mode, driver 617.71, PyTorch 2.11.0+cu128 and torchvision 0.26.0+cu128. The original CPU fitting procedure preceded CUDA inference. Each architecture ran in a fresh process, FP32 first. Both precisions used the same fitted head.
+After 12 warm-ups we timed 300 synchronized batch-one calls per row on resident validation tensors. Times include host dispatch and synchronization. Three subsequent windows of at least three seconds apiece measured the change in the NVIDIA cumulative board energy counter divided by completed calls. We give the median in mJ per call, including idle draw. This excludes the rest of the laptop.
+### Performance and peak allocated memory
+|Model|Val|Test|p50 ms|p95 ms|mJ/call|Full MiB|One MiB|
+|---|---:|---:|---:|---:|---:|---:|---:|
+|mobile-fp32|77|144|8.03|12.32|139.55|164.35|17.52|
+|mobile-fp16|77|144|11.46|25.28|75.46|86.76|13.37|
+|resnet-fp32|79|147|4.89|11.47|157.20|234.82|62.09|
+|resnet-fp16|79|147|6.16|11.23|114.91|126.59|35.73|
+|vit-fp32|80|152|17.24|18.98|679.24|530.46|345.13|
+|vit-fp16|80|152|19.42|40.32|414.83|280.77|184.41|
+Val and Test count correct answers out of 80 and 153. FP16 preserved every FP32 prediction. A second pass with one image at a time reproduced all predictions from evaluation batches of up to eight.
+Full includes 233 resident images and evaluation workspaces. One streams a single image from host memory. Both report peak PyTorch allocation, excluding driver overhead. The streaming pass retained a 9.125 MiB baseline after the first configuration. Peaks include this baseline. For ResNet FP16, the model added 21.36 MiB and the allocator reserved up to 48 MiB.
+### What the budget changes
+MobileNet FP16 drew the least energy per call but scored 6.25 points of loss at the bootstrap 95th percentile against ResNet FP32. Both MobileNet variants exceeded the one-point limit. ResNet FP16 won all four remaining comparisons for bytes, p95 latency, energy and full peak allocation. ViT FP16 got five more test photos right at 3.61 times the board energy per call.
+ResNet FP16 saved 26.9% in median energy but took 25.9% longer at the median. Its p95 advantage was only 0.24 ms. Energy and latency used separate loops. ViT FP32 energy ranged from 600 to 880 mJ per call across windows. Fixed order, changing clocks and background activity may influence these results. A single session cannot establish a stable ranking.
