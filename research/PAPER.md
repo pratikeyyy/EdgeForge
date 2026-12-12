@@ -56,3 +56,27 @@ The result worth replicating is a trade-off. More cautious selection saved about
 [6] Howard et al. Searching for MobileNetV3. ICCV, 2019. arXiv:1905.02244.
 [7] Dosovitskiy et al. An Image is Worth 16x16 Words. ICLR, 2021. arXiv:2010.11929.
 [8] PyTorch. Transfer Learning for Computer Vision Tutorial. docs.pytorch.org/tutorials/beginner/transfer_learning_tutorial.html.
+
+---
+# Appendix A. Which predictions changed?
+
+### Paired outcomes on the CPU benchmark
+Each row compares a compressed model with its own FP32 version on the same images. A loss means compression changed a correct answer to an error. A fix means it corrected an error. Each cell shows losses / fixes.
+
+|Compressed model|Validation (80)|Test (153)|
+|---|---:|---:|
+|MobileNetV3-Small static INT8|36 / 1|74 / 3|
+|MobileNetV3-Small linear INT8|0 / 0|0 / 0|
+|ResNet-18 static INT8|0 / 0|0 / 0|
+|ViT-B/16 linear INT8|0 / 0|3 / 0|
+
+### What the totals conceal
+MobileNet static INT8 changed 77 test decisions. Three fixes offset part of the 74 losses, leaving a net decline of 71. Linear INT8 preserved every observed MobileNet decision, but increased median CPU latency from 4.27 to 7.14 ms.
+ResNet static INT8 matched all 153 FP32 test predictions, including six shared errors. Its median CPU latency fell from 15.16 to 4.11 ms. Agreement on these images cannot establish equivalence on new inputs.
+
+### Why the validation rule needs another test
+Both ViT variants classified all 80 validation images correctly. Resampling those pairs always yields zero observed loss. On the test split, compression introduced three errors and fixed none, a 1.96 percentage point drop relative to ViT FP32. This comparison uses a different reference from the deployment selector, which compares every model with ResNet FP32.
+These retrospective comparisons use the previously reported CPU run. They provide no measurements of GPU performance or power. A separate CUDA run should compare FP16 with FP32 on the same device and report missing energy counters explicitly.
+
+### Reproduction
+Run python research/paired_report.py research/results from the repository root. The report uses recorded labels, predictions and timings. No model retraining is required.

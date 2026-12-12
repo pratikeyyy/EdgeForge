@@ -34,6 +34,12 @@ python research/adaptive.py local-vision --vision --rule p95 --export selected.p
 
 The CPU test uses PyTorch FX static quantization on the convolutional models and dynamic quantization of supported linear layers for the transformer and the MobileNet control. These APIs are version-sensitive. The weights belong with the matching architecture and preprocessing. They are separate from the original ONNX pipeline. Raw logs in results contain validation and evaluation predictions in split order and each timed call in milliseconds.
 
+## Paired prediction analysis
+
+[CPU comparison](comparison.md) · [Paper appendix](PAPER.md#appendix-a-which-predictions-changed)
+
+From the repository root run `python research/paired_report.py research/results` to reproduce the comparison. The GPU runner now includes `comparison.md` in each new ZIP. To analyze older results, extract the ZIP and pass its directory to the same script.
+
 ## GPU replication and energy
 
 [Open the notebook in Google Colab](https://colab.research.google.com/github/pratikeyyy/EdgeForge/blob/main/research/GPU.ipynb). Select a GPU runtime if available and run all cells. For a local NVIDIA machine use an environment with a working CUDA-enabled torch and compatible torchvision, then run the following commands from the project root.

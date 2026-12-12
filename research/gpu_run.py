@@ -9,6 +9,7 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 import torch
 from adaptive import load_vision, select
+from paired_report import report as paired_report
 
 
 def main():
@@ -44,7 +45,10 @@ def main():
         for goal in ("bytes", "p95_ms", "energy_mj", "vram_mib")
     }
     (a.out / "choices.json").write_text(json.dumps(report, indent=2))
+    summary = paired_report(a.out)
+    (a.out / "comparison.md").write_text(summary, encoding="utf-8")
     with ZipFile(a.out.with_suffix(".zip"), "x", compression=ZIP_DEFLATED) as z:
+        z.writestr("comparison.md", summary)
         for name in ("mobile", "resnet", "vit", "choices"):
             f = a.out / (name + ".json")
             z.write(f, arcname=f.name)
