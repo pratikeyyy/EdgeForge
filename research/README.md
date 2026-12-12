@@ -50,7 +50,13 @@ python research/gpu_run.py --out gpu-results
 python research/adaptive.py gpu-results --vision --goal energy_mj --max-vram-mib 3500
 ~~~
 
-The runner compares FP32 and FP16 per architecture, synchronizes timed GPU calls and saves a local ZIP with results. Peak allocated memory includes evaluation batches and inputs held by PyTorch. It is not a minimum deployment requirement. The NVIDIA cumulative counter measures whole-board millijoules. The runner uses three windows of at least three seconds, reports the median mJ per call and does not subtract idle power. Use one isolated GPU. If energy is unavailable the recorded value is null and the energy objective returns no winner. A shared GPU can distort measurements. The published metrics are CPU-only. No GPU or energy result has been validated yet.
+The runner compares FP32 and FP16 per architecture, synchronizes timed GPU calls and saves a local ZIP with results. Peak allocated memory includes evaluation batches and inputs held by PyTorch. It is not a minimum deployment requirement. The NVIDIA cumulative counter measures whole-board millijoules. The runner uses three windows of at least three seconds, reports the median mJ per call and does not subtract idle power. Use one isolated GPU. If energy is unavailable the recorded value is null and the energy objective returns no winner. A shared GPU can distort measurements. The [RTX 3050 A archive](rtx3050a/) includes a second pass with one input resident at a time. The [paper](PAPER.md) distinguishes both memory measurements.
+
+### Reproduce the Windows CUDA study
+
+The run used driver 617.71, the Windows Balanced plan, Python 3.12.10, torch 2.11.0+cu128, torchvision 0.26.0+cu128, NumPy 2.5.2, SciPy 1.17.0, scikit-learn 1.8.0, joblib 1.5.3, threadpoolctl 3.6.0, Pillow 12.3.0 and nvidia-ml-py 13.580.82. The runner came from commit 45f5e05. Use the GPU commands above with a fresh output path, then run `python research/single.py gpu-results` to collect the second pass. It refits each head using the same split and streams all 233 images individually through CUDA. The original ZIP covers the first pass only.
+
+Run `python research/audit_gpu.py` with NumPy to validate the committed archive. It checks the predictions, latency percentiles, energy calculations, memory fields, paired report and all four choices. The energy windows and timing loop are separate. Dividing energy by the median latency does not reproduce average power.
 
 ## Reproduction checklist
 
