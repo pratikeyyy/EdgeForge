@@ -1,0 +1,361 @@
+{
+  "meta": {
+    "dataset": "UCI handwritten digits",
+    "train": 1078,
+    "features": "8 \u00d7 8 grayscale, row-major, divide by 16",
+    "torch": "2.8.0+cpu",
+    "seed": 73,
+    "val_n": 359,
+    "test_n": 360,
+    "device": "cpu",
+    "threads": 1,
+    "iterations": 2000,
+    "cal_n": 128,
+    "hardware": {
+      "cpu": "AMD EPYC 9V74 80-Core Processor",
+      "gpu": null,
+      "cores": 9,
+      "ram_gib": 9.73,
+      "os": "Linux",
+      "python": "3.12.16",
+      "onnx": "1.23.2",
+      "runtime": "1.32.0",
+      "numpy": "2.3.5",
+      "providers": [
+        "AzureExecutionProvider",
+        "CPUExecutionProvider"
+      ]
+    },
+    "timestamp": "2026-12-11T09:23:59.386942+00:00"
+  },
+  "rows": [
+    {
+      "id": "baseline",
+      "bytes": 203742,
+      "sha256": "bb5aeb017e8512bff583628741d0ffff522764c71abe2131fcc9e97cb8faadcc",
+      "graph": {
+        "shape": [
+          null,
+          64
+        ],
+        "input": "features",
+        "operators": {
+          "MatMul": 3,
+          "Add": 3,
+          "Relu": 2
+        },
+        "constants": 50826
+      },
+      "val": 96.93593314763231,
+      "val_correct": 348,
+      "test": 98.33333333333333,
+      "test_correct": 354,
+      "p50": 9.304,
+      "p95": 10.252499999999992,
+      "rss_mib": 53.82421875,
+      "delta_mib": 10.96875,
+      "provider": "CPUExecutionProvider"
+    },
+    {
+      "id": "baseline-int8",
+      "bytes": 56271,
+      "sha256": "6cdca44b0aa303dc87e3828d0db1e7b81c5f9761452d81df0fc0571f9df3b7fd",
+      "graph": {
+        "shape": [
+          null,
+          64
+        ],
+        "input": "features",
+        "operators": {
+          "DynamicQuantizeLinear": 3,
+          "Mul": 6,
+          "MatMulInteger": 3,
+          "Cast": 3,
+          "Add": 3,
+          "Relu": 2
+        },
+        "constants": 51614
+      },
+      "val": 96.93593314763231,
+      "val_correct": 348,
+      "test": 98.05555555555556,
+      "test_correct": 353,
+      "p50": 12.068,
+      "p95": 13.421499999999998,
+      "rss_mib": 53.78515625,
+      "delta_mib": 10.92578125,
+      "provider": "CPUExecutionProvider"
+    },
+    {
+      "id": "baseline-static",
+      "bytes": 56759,
+      "sha256": "097e58a9715ce7a500b3eaf620872ea7423066e5caecb8c6ad6dddce498ab944",
+      "graph": {
+        "shape": [
+          null,
+          64
+        ],
+        "input": "features",
+        "operators": {
+          "DequantizeLinear": 13,
+          "QuantizeLinear": 7,
+          "MatMul": 3,
+          "Add": 3
+        },
+        "constants": 51634
+      },
+      "val": 96.93593314763231,
+      "val_correct": 348,
+      "test": 98.05555555555556,
+      "test_correct": 353,
+      "p50": 9.825,
+      "p95": 14.362499999999999,
+      "rss_mib": 53.9140625,
+      "delta_mib": 11.05078125,
+      "provider": "CPUExecutionProvider"
+    },
+    {
+      "id": "distilled",
+      "bytes": 18611,
+      "sha256": "cbad7bbf2a9162237f77bc92a7f4451d59938c1881578e02e840d293659e55db",
+      "graph": {
+        "shape": [
+          null,
+          64
+        ],
+        "input": "features",
+        "operators": {
+          "MatMul": 3,
+          "Add": 3,
+          "Relu": 2
+        },
+        "constants": 4546
+      },
+      "val": 95.26462395543176,
+      "val_correct": 342,
+      "test": 95.83333333333334,
+      "test_correct": 345,
+      "p50": 5.107,
+      "p95": 7.4715,
+      "rss_mib": 53.44140625,
+      "delta_mib": 10.5859375,
+      "provider": "CPUExecutionProvider"
+    },
+    {
+      "id": "distilled-int8",
+      "bytes": 7465,
+      "sha256": "2e9505ef03bad7677e23ccc3038620faae8d2c736518aa2cce0fd5c3b6e29ab1",
+      "graph": {
+        "shape": [
+          null,
+          64
+        ],
+        "input": "features",
+        "operators": {
+          "DynamicQuantizeLinear": 3,
+          "Mul": 6,
+          "MatMulInteger": 3,
+          "Cast": 3,
+          "Add": 3,
+          "Relu": 2
+        },
+        "constants": 4710
+      },
+      "val": 95.26462395543176,
+      "val_correct": 342,
+      "test": 95.83333333333334,
+      "test_correct": 345,
+      "p50": 7.171,
+      "p95": 7.973,
+      "rss_mib": 53.48046875,
+      "delta_mib": 10.4921875,
+      "provider": "CPUExecutionProvider"
+    },
+    {
+      "id": "prune50",
+      "bytes": 69338,
+      "sha256": "e45cf4bcd980f30c63f89c89c94fbc35d3da898a21e5d8bbd80098acda1b661d",
+      "graph": {
+        "shape": [
+          null,
+          64
+        ],
+        "input": "features",
+        "operators": {
+          "MatMul": 3,
+          "Add": 3,
+          "Relu": 2
+        },
+        "constants": 17226
+      },
+      "val": 95.82172701949861,
+      "val_correct": 344,
+      "test": 96.66666666666667,
+      "test_correct": 348,
+      "p50": 5.589,
+      "p95": 9.336999999999996,
+      "rss_mib": 53.49609375,
+      "delta_mib": 10.640625,
+      "provider": "CPUExecutionProvider"
+    },
+    {
+      "id": "prune50-int8",
+      "bytes": 21118,
+      "sha256": "cd370a0bbd9c7c04bf99483d6750607a4a78422d4043ee708c82a9eadf96f814",
+      "graph": {
+        "shape": [
+          null,
+          64
+        ],
+        "input": "features",
+        "operators": {
+          "DynamicQuantizeLinear": 3,
+          "Mul": 6,
+          "MatMulInteger": 3,
+          "Cast": 3,
+          "Add": 3,
+          "Relu": 2
+        },
+        "constants": 17630
+      },
+      "val": 95.54317548746518,
+      "val_correct": 343,
+      "test": 96.66666666666667,
+      "test_correct": 348,
+      "p50": 11.2415,
+      "p95": 12.370949999999999,
+      "rss_mib": 53.7421875,
+      "delta_mib": 10.8828125,
+      "provider": "CPUExecutionProvider"
+    },
+    {
+      "id": "prune75",
+      "bytes": 26709,
+      "sha256": "a95bf5a14f24605591e9526a1a8c0d03efcb9bb4c2419078498b45da38ea2294",
+      "graph": {
+        "shape": [
+          null,
+          64
+        ],
+        "input": "features",
+        "operators": {
+          "MatMul": 3,
+          "Add": 3,
+          "Relu": 2
+        },
+        "constants": 6570
+      },
+      "val": 94.98607242339833,
+      "val_correct": 341,
+      "test": 96.38888888888889,
+      "test_correct": 347,
+      "p50": 7.221,
+      "p95": 7.962,
+      "rss_mib": 53.453125,
+      "delta_mib": 10.59765625,
+      "provider": "CPUExecutionProvider"
+    },
+    {
+      "id": "prune75-int8",
+      "bytes": 9683,
+      "sha256": "681ca025f790107cf4c0717a7bf4434b3f98cc04d265a2210e1cd7c150655f48",
+      "graph": {
+        "shape": [
+          null,
+          64
+        ],
+        "input": "features",
+        "operators": {
+          "DynamicQuantizeLinear": 3,
+          "Mul": 6,
+          "MatMulInteger": 3,
+          "Cast": 3,
+          "Add": 3,
+          "Relu": 2
+        },
+        "constants": 6782
+      },
+      "val": 94.98607242339833,
+      "val_correct": 341,
+      "test": 96.11111111111111,
+      "test_correct": 346,
+      "p50": 10.646,
+      "p95": 11.420449999999997,
+      "rss_mib": 53.734375,
+      "delta_mib": 10.87890625,
+      "provider": "CPUExecutionProvider"
+    },
+    {
+      "id": "small",
+      "bytes": 18607,
+      "sha256": "c4810ac45fe389307b269c4245c8ee06f8723fe81d60556b9bc7d0482c5e242d",
+      "graph": {
+        "shape": [
+          null,
+          64
+        ],
+        "input": "features",
+        "operators": {
+          "MatMul": 3,
+          "Add": 3,
+          "Relu": 2
+        },
+        "constants": 4546
+      },
+      "val": 95.82172701949861,
+      "val_correct": 344,
+      "test": 97.22222222222221,
+      "test_correct": 350,
+      "p50": 5.087,
+      "p95": 12.898449999999984,
+      "rss_mib": 53.44140625,
+      "delta_mib": 10.58203125,
+      "provider": "CPUExecutionProvider"
+    },
+    {
+      "id": "small-int8",
+      "bytes": 7461,
+      "sha256": "23ab7807b7154a73f8f3e504a99866009eac1ea0c858c88e2cf913aeebc2b73d",
+      "graph": {
+        "shape": [
+          null,
+          64
+        ],
+        "input": "features",
+        "operators": {
+          "DynamicQuantizeLinear": 3,
+          "Mul": 6,
+          "MatMulInteger": 3,
+          "Cast": 3,
+          "Add": 3,
+          "Relu": 2
+        },
+        "constants": 4710
+      },
+      "val": 95.82172701949861,
+      "val_correct": 344,
+      "test": 97.22222222222221,
+      "test_correct": 350,
+      "p50": 7.401,
+      "p95": 8.775999999999996,
+      "rss_mib": 53.73046875,
+      "delta_mib": 10.875,
+      "provider": "CPUExecutionProvider"
+    }
+  ],
+  "policy": {
+    "objective": "size",
+    "drop": 1.0,
+    "max_kib": null,
+    "max_us": null
+  },
+  "winner": "baseline-int8",
+  "frontier": [
+    "baseline",
+    "baseline-int8",
+    "distilled",
+    "distilled-int8",
+    "small-int8"
+  ],
+  "errors": []
+}
