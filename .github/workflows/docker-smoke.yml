@@ -1,0 +1,39 @@
+name: Docker smoke test
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - Dockerfile
+      - .dockerignore
+      - pyproject.toml
+      - 'edgeforge/**'
+      - '.github/workflows/docker-smoke.yml'
+permissions:
+  contents: read
+jobs:
+  container:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build EdgeForge
+        run: docker build -t edgeforge:smoke .
+      - name: Verify CPU provider and offline demo
+        run: |
+          set -eu
+          docker run --rm --network none edgeforge:smoke doctor | tee doctor.json
+          grep -q CPUExecutionProvider doctor.json
+          mkdir out
+          docker run --rm --network none -v "$PWD/out:/out" edgeforge:smoke demo --out /out/check --iterations 20
+          test -s out/check/index.html
+          test -s out/check/selected.onnx
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          report = json.loads(Path("out/check/report.json").read_text())
+          assert report["winner"] and len(report["rows"]) == 11, report.keys()
+          print(report["winner"])
+          PY
