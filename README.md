@@ -12,6 +12,19 @@
 
 On an RTX 3050 A Laptop GPU, all three PyTorch vision models preserved their FP32 predictions in FP16. Median board energy per call fell by 27–46%, while median latency rose by 13–43% in this session. ResNet-18 FP16 met the validation budget and used 114.91 mJ per call. [Explore the measurements and single-image memory profiles](research/rtx3050a/).
 
+## Windows ONNX verification
+
+The [digit run on Windows](research/windows-cuda.json) evaluated five FP32 graphs and their five FP16 conversions with CPU fallback disabled. All ten used CUDAExecutionProvider. The smallest eligible model was small-fp16 at 9,922 bytes, with 349 correct predictions on 360 test digits. The reference classified 354 correctly. The validation loss was within one point, but the test loss was 1.39 points. All latency samples in this archive are in microseconds.
+
+To reproduce the run in a fresh Windows Python 3.12 environment, execute these commands at the repository root. The CLI trains on CPU and measures inference on CUDA. Use a new output path for each run.
+
+```powershell
+python -m pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cu128
+python -m pip install -e ".[cuda,demo]" onnxruntime-gpu==1.23.2 onnx==1.19.1 scikit-learn==1.8.0 numpy==2.5.2
+python -m edgeforge doctor
+python -m edgeforge demo --device cuda --iterations 300 --out runs/windows-cuda
+```
+
 ## When does compression cost too much accuracy?
 
 A new [vision experiment](research/PAPER.md) compares seven PyTorch configurations on 153 ant and bee photos. ResNet-18 static INT8 retained 147 correct answers and reduced median CPU latency from 15.16 to 4.11 ms on the measurement host. Static INT8 on MobileNetV3-Small dropped from 144 to 73 correct. Applying quantization only to its linear layers recovered the original count.
@@ -137,10 +150,10 @@ Each experiment stores report.json, comparison.csv, per-model timing and predict
 ### Hardware options and limits
 
 - CPU mode tries dynamic per-channel INT8 on MatMul/Gemm and calibration-based static INT8 when x_cal is provided. A graph without supported operators may retain only the original. Unsupported conversions appear in the Method tab.
-- For CUDA, use a separate environment with compatible GPU drivers, CUDA and cuDNN. Install PyTorch for training, then `python -m pip install -e ".[cuda,demo]"`. Check `edgeforge doctor` and run `edgeforge demo --device cuda --out runs/local-gpu`. This experimental path compares original and FP16 inference with CPU fallback disabled. The training code runs on CPU. The CUDA results above cover the separate PyTorch vision study only.
+- For CUDA, use a separate environment with compatible GPU drivers, CUDA and cuDNN. Install PyTorch for training, then `python -m pip install -e ".[cuda,demo]"`. Check `edgeforge doctor` and run `edgeforge demo --device cuda --out runs/local-gpu`. This experimental path compares original and FP16 inference with CPU fallback disabled. The training code runs on CPU. The vision dashboard separately replays PyTorch measurements.
 - Disk size, sampled host process RSS and GPU VRAM are different measures. This version has no VRAM budget, TensorRT engine or mobile runtime. It supports structured pruning and distillation on the included trainable architecture only. Imported graphs use precision conversion.
 - Demo training uses PyTorch. Some ONNX Runtime releases may also load PyTorch during quantization. Use the full documented environment for conversions.
-- Optional container build with `docker build -t edgeforge-lab .` and `docker run --rm -v "$PWD/runs:/outputs" edgeforge-lab demo --out /outputs/local-docker` in a POSIX shell. The image builds the CLI. GitHub Actions runs the CPU test suite and a training smoke test. The Docker and Windows ONNX GPU workflows remain unverified.
+- Optional container build with `docker build -t edgeforge-lab .` and `docker run --rm -v "$PWD/runs:/outputs" edgeforge-lab demo --out /outputs/local-docker` in a POSIX shell. The image builds the CLI. GitHub Actions runs the CPU test suite and a training smoke test. The [Docker smoke test](https://github.com/pratikeyyy/EdgeForge/actions/workflows/docker-smoke.yml) builds the CPU image, disables networking during inference and checks all 11 candidates, the HTML report and the selected model.
 
 ### Data and attribution
 
