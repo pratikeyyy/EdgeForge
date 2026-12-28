@@ -4,35 +4,76 @@
 <title>EdgeForge | Vision experiments</title>
 <style>
 *{box-sizing:border-box}body{background:#f3f6fa;color:#172440;font:15px/1.55 system-ui,sans-serif;margin:0}main,nav{max-width:1130px;padding:0 24px;margin:auto}header{background:#fff;border-bottom:1px solid #dbe2ed}nav,.line{display:flex;align-items:center;gap:20px;flex-wrap:wrap}nav{min-height:70px;padding-block:14px}a{color:#304ec0;text-decoration:none;font-weight:600}a:hover{text-decoration:underline}nav a:first-child{margin-right:auto;font-size:21px;color:#142449;font-weight:800;letter-spacing:-1px}.eyebrow{font-size:11px;letter-spacing:1.6px;font-weight:700;color:#3651bb;margin-top:32px}h1,h2,p{margin:0}h1{font-size:clamp(28px,4vw,42px);letter-spacing:-1.5px;line-height:1.15;margin:8px 0 12px}h2{font-size:19px;letter-spacing:-.4px}p{color:#50617a;max-width:800px}.panel{border:1px solid #dde5ef;border-radius:15px;background:white;padding:22px;margin:20px 0}label{flex:1;font-size:12px;font-weight:650;min-width:130px}input,select,button{display:block;margin-top:6px;border:1px solid #cfd9e7;border-radius:7px;background:white;color:inherit;padding:10px;font:14px system-ui;width:100%}button{width:auto;cursor:pointer;color:#2e4abb;font-weight:600;align-self:end}#pick{background:#142858;color:white;border-radius:10px;padding:22px;margin-top:18px}#pick p{color:#d9e2ff}#pick strong{color:#76efd7;font-size:22px}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}th,td{padding:12px 10px;border-bottom:1px solid #e9eef5}th{color:#56647a;font-size:12px}th:first-child,td:first-child{text-align:left;font-weight:600}tr.selected{background:#e9f8f4;color:#076456}.note{font-size:13px;margin-top:14px}.track{display:inline-block;background:#e7edf8;width:85px;vertical-align:middle;border-radius:5px;margin-right:9px;overflow:hidden}.track b{display:block;height:8px;background:#506bdf}.selected .track b{background:#108771}footer{margin:25px 0 40px;font-size:13px;color:#52627b}article{display:grid;grid-template-columns:1fr 1fr;gap:18px}article .panel{margin:0}h2+p{margin-top:8px}button:hover{background:#edf1ff}@media(max-width:700px){main,nav{padding-inline:14px}nav,.line{gap:12px}nav a{font-size:13px}nav a:first-child{width:100%}.panel{padding:14px}article{grid-template-columns:1fr}.track{display:none}td,th{padding:9px 6px}#pick{padding:14px}#pick strong{font-size:18px}}
-</style></head>
+[hidden]{display:none!important}.tabs{display:flex;gap:6px;padding:5px;background:#dfe7f4;border-radius:12px;width:fit-content;margin-top:20px}.tabs button{margin:0;background:transparent;border:0;color:#334762;font-weight:700;padding:11px 17px}.tabs [aria-pressed=true]{background:white;color:#123abb;box-shadow:0 2px 5px #11224422}.line{gap:12px}.line label{min-width:126px}.line label:nth-child(2){min-width:165px}.scroll{margin:12px 0}td,th{padding:12px 7px}.meter{display:block;height:4px;border-radius:5px;background:#5573ce;margin:5px 0 0 auto}.selected .meter{background:#008665}.note a{white-space:nowrap}select{max-width:100%}.panel{min-width:0}@media(max-width:700px){.line label{min-width:45%!important}th:first-child,td:first-child{position:sticky;left:0;background:white;white-space:normal;min-width:110px}.selected td:first-child{background:#e9f8f4}.tabs button{font-size:13px;padding:10px}.scroll{font-size:12px}}</style></head>
 <body><header><nav><a href="./">EdgeForge</a><a href="./">Digits lab</a><a href="https://github.com/pratikeyyy/EdgeForge/blob/main/research/EdgeForge-Study.pdf">Working paper ↗</a><a href="https://github.com/pratikeyyy/EdgeForge/tree/main/research">Code &amp; data ↗</a></nav></header>
 <main>
-<div class="eyebrow">VISION STUDY &nbsp; / &nbsp; CPU BENCHMARK</div>
+
+<div class="eyebrow">VISION STUDY &nbsp; / &nbsp; ANTS AND BEES</div>
 <h1>Which model would you deploy?</h1>
-<p>Seven configurations classify the same ant and bee photographs. Change the accuracy allowance or storage limit to see which models qualify. The reference is ResNet-18 FP32.</p>
-<section class="panel"><div class="line">
+<p>Set your accuracy and resource limits. Compare models on the same device using ResNet-18 FP32 as the reference.</p>
+<div class="tabs" role="group" aria-label="Benchmark device">
+<button id="gpu" aria-pressed="true">GPU · RTX 3050 A</button>
+<button id="cpu" aria-pressed="false">CPU · EPYC 9V74</button></div>
+<section class="panel">
+<div class="line">
 <label>Decision rule<select id="rule"><option value="p95">Bootstrap 95th</option><option value="p90">Bootstrap 90th</option><option value="point">Point estimate</option></select></label>
-<label>Priority<select id="goal"><option value="bytes">Smallest file</option><option value="p95_ms">Lowest p95 latency</option></select></label>
-<label>Allowed loss (pp)<input type="number" min="0" step=".25" id="loss" value="1"></label>
-<label>Size limit (MiB)<input id="cap" type="number" min="0" step="any" placeholder="Unlimited"></label>
+<label>Priority<select id="goal"></select></label>
+<label>Allowed loss (pp)<input type="number" min="0" step="any" id="loss" value="1" required></label>
+<label>File limit (MiB)<input type="number" min="0" step="any" id="cap" placeholder="Unlimited"></label>
+<label id="memLabel">Full VRAM (MiB)<input type="number" min="0" step="any" id="mem" placeholder="Unlimited"></label>
+<label id="powerLabel">Energy (mJ/call)<input type="number" min="0" step="any" id="energy" placeholder="Unlimited"></label>
 <button id="reset">Reset</button></div>
 <div id="pick" aria-live="polite"></div>
-<div class="scroll"><table><thead><tr><th>Network</th><th>File (MiB)</th><th>Loss score (pp)</th><th>Test hits / 153</th><th>p95 (ms)</th><th>Decision</th></tr></thead><tbody id="rows"></tbody></table></div>
-<p class="note">The loss score compares 80 validation predictions with the reference. Negative values favor the candidate. The bootstrap reuses paired outcomes 20,000 times. Test hits are shown for evaluation only. Latency is the 95th percentile of 100 batch-one calls.</p></section>
-<article><section class="panel"><h2>Try a 6 MiB limit</h2><p>At the default one-point allowance, no model fits. Switch to the point estimate and allow 2.5 points. The smaller MobileNet with linear quantization becomes eligible. Switch back to the 95th percentile to see why it drops out.</p></section>
+<div class="scroll" tabindex="0" role="region" aria-label="Model comparison"><table><thead id="head"></thead><tbody id="rows"></tbody></table></div>
+<p class="note" id="method"></p>
+<p class="note">Loss is measured in percentage points across 80 validation images. The bootstrap uses 20,000 paired resamples. Test scores never determine the winner.</p></section>
+<article id="gpuStory"><section class="panel"><h2>Lower energy, longer wait</h2><p>ResNet-18 FP16 used 26.9% less board energy per call than FP32. Median latency rose from 4.89 to 6.16 ms. Both classified the same 147 test images correctly.</p></section>
+<section class="panel"><h2>Try a 100 mJ limit</h2><p>No model meets the default accuracy allowance at that energy budget. Raise allowed loss to 6.25 points to admit MobileNetV3-Small FP16. It used 75.46 mJ per call and got 144 of 153 correct.</p></section></article>
+<article id="cpuStory" hidden><section class="panel"><h2>Try a 6 MiB limit</h2><p>At the default one-point allowance, no model fits. Switch to the point estimate and allow 2.5 points. The smaller MobileNet with linear quantization becomes eligible. Switch back to the 95th percentile to see why it drops out.</p></section>
 <section class="panel"><h2>What failed?</h2><p>Static INT8 shrank MobileNet to 1.74 MiB but cost 71 correct answers. Converting only supported linear layers recovered the original 144 hits. The cause of the static conversion failure remains open.</p></section></article>
-<footer>Recorded on AMD EPYC 9V74 · Four CPU threads · PyTorch state dictionaries · No GPU or energy measurements. The resampling rule is exploratory and cannot guarantee future accuracy.</footer></main>
+
+<footer>Recorded PyTorch experiments · Results depend on hardware and workload. The decision rule cannot guarantee accuracy on new data.</footer></main>
 <script>
-const data=[{"name": "MobileNetV3-Small FP32", "loss": {"point": 2.5, "p90": 5.0, "p95": 6.25, "fixed": 0, "lost": 2}, "id": "mobile-fp32", "test_correct": 144, "bytes": 6211071, "p95_ms": 5.63896835}, {"name": "MobileNetV3-Small static INT8", "loss": {"point": 46.25, "p90": 53.75, "p95": 55.0, "fixed": 0, "lost": 37}, "id": "mobile-int8", "test_correct": 73, "bytes": 1825963, "p95_ms": 10.88662235}, {"name": "MobileNetV3-Small linear INT8", "loss": {"point": 2.5, "p90": 5.0, "p95": 6.25, "fixed": 0, "lost": 2}, "id": "mobile-linear8", "test_correct": 144, "bytes": 4437761, "p95_ms": 9.60687325}, {"name": "ResNet-18 FP32", "loss": {"point": 0.0, "p90": 0.0, "p95": 0.0, "fixed": 0, "lost": 0}, "id": "resnet-fp32", "test_correct": 147, "bytes": 44788171, "p95_ms": 22.9513152}, {"name": "ResNet-18 static INT8", "loss": {"point": 0.0, "p90": 0.0, "p95": 0.0, "fixed": 0, "lost": 0}, "id": "resnet-int8", "test_correct": 147, "bytes": 11307895, "p95_ms": 4.899109349999999}, {"name": "ViT-B/16 FP32", "loss": {"point": -1.25, "p90": 0.0, "p95": 0.0, "fixed": 1, "lost": 0}, "id": "vit-fp32", "test_correct": 152, "bytes": 343259565, "p95_ms": 225.95997169999998}, {"name": "ViT-B/16 linear INT8", "loss": {"point": -1.25, "p90": 0.0, "p95": 0.0, "fixed": 1, "lost": 0}, "id": "vit-int8", "test_correct": 149, "bytes": 173405051, "p95_ms": 138.0944435}];
+const cpuRows=[{"name": "MobileNetV3-Small FP32", "loss": {"point": 2.5, "p90": 5.0, "p95": 6.25, "fixed": 0, "lost": 2}, "id": "mobile-fp32", "test_correct": 144, "bytes": 6211071, "p95_ms": 5.63896835}, {"name": "MobileNetV3-Small static INT8", "loss": {"point": 46.25, "p90": 53.75, "p95": 55.0, "fixed": 0, "lost": 37}, "id": "mobile-int8", "test_correct": 73, "bytes": 1825963, "p95_ms": 10.88662235}, {"name": "MobileNetV3-Small linear INT8", "loss": {"point": 2.5, "p90": 5.0, "p95": 6.25, "fixed": 0, "lost": 2}, "id": "mobile-linear8", "test_correct": 144, "bytes": 4437761, "p95_ms": 9.60687325}, {"name": "ResNet-18 FP32", "loss": {"point": 0.0, "p90": 0.0, "p95": 0.0, "fixed": 0, "lost": 0}, "id": "resnet-fp32", "test_correct": 147, "bytes": 44788171, "p95_ms": 22.9513152}, {"name": "ResNet-18 static INT8", "loss": {"point": 0.0, "p90": 0.0, "p95": 0.0, "fixed": 0, "lost": 0}, "id": "resnet-int8", "test_correct": 147, "bytes": 11307895, "p95_ms": 4.899109349999999}, {"name": "ViT-B/16 FP32", "loss": {"point": -1.25, "p90": 0.0, "p95": 0.0, "fixed": 1, "lost": 0}, "id": "vit-fp32", "test_correct": 152, "bytes": 343259565, "p95_ms": 225.95997169999998}, {"name": "ViT-B/16 linear INT8", "loss": {"point": -1.25, "p90": 0.0, "p95": 0.0, "fixed": 1, "lost": 0}, "id": "vit-int8", "test_correct": 149, "bytes": 173405051, "p95_ms": 138.0944435}];
+
+const gpuRows=[{"id":"mobile-fp32","name":"MobileNetV3-Small FP32","loss":{"point":2.5,"p90":5,"p95":6.25,"fixed":0,"lost":2},"test_correct":144,"bytes":6211071,"p50_ms":8.0268,"p95_ms":12.324570000000001,"energy_mj":139.55348837209303,"vram_mib":164.349609375,"one":17.5166015625},{"id":"mobile-fp16","name":"MobileNetV3-Small FP16","loss":{"point":2.5,"p90":5,"p95":6.25,"fixed":0,"lost":2},"test_correct":144,"bytes":3148607,"p50_ms":11.457,"p95_ms":25.28047,"energy_mj":75.45703125,"vram_mib":86.75537109375,"one":13.36572265625},{"id":"resnet-fp32","name":"ResNet-18 FP32","loss":{"point":0,"p90":0,"p95":0,"fixed":0,"lost":0},"test_correct":147,"bytes":44788171,"p50_ms":4.8906,"p95_ms":11.473125000000003,"energy_mj":157.20228384991844,"vram_mib":234.82470703125,"one":62.08984375},{"id":"resnet-fp16","name":"ResNet-18 FP16","loss":{"point":0,"p90":0,"p95":0,"fixed":0,"lost":0},"test_correct":147,"bytes":22415627,"p50_ms":6.1574,"p95_ms":11.233725000000003,"energy_mj":114.91264367816092,"vram_mib":126.587890625,"one":35.73291015625},{"id":"vit-fp32","name":"ViT-B/16 FP32","loss":{"point":-1.25,"p90":0,"p95":0,"fixed":1,"lost":0},"test_correct":152,"bytes":343259565,"p50_ms":17.24325,"p95_ms":18.984075,"energy_mj":679.2420382165606,"vram_mib":530.45947265625,"one":345.12939453125},{"id":"vit-fp16","name":"ViT-B/16 FP16","loss":{"point":-1.25,"p90":0,"p95":0,"fixed":1,"lost":0},"test_correct":152,"bytes":171661293,"p50_ms":19.41585,"p95_ms":40.32486000000001,"energy_mj":414.8333333333333,"vram_mib":280.7734375,"one":184.41064453125}];
 const el=id=>document.getElementById(id);
+let gpuMode=true;
+const cost=(id)=>el(id).value===''?Infinity:Number(el(id).value);
 function draw(){
- const rule=el("rule").value,goal=el("goal").value,cap=el("cap").value===""?Infinity:+el("cap").value,limit=+el("loss").value;
- const scores=data.map(r=>({...r,score:r.loss[rule],reason:r.loss[rule]>limit?"Accuracy":r.bytes>cap*1048576?"Size":""}));
+ const data=gpuMode?gpuRows:cpuRows;
+ const rule=el('rule').value, goal=el('goal').value;
+ const invalid=['loss','cap',...(gpuMode?['mem','energy']:[])].some(id=>!el(id).validity.valid);
+ const scores=data.map(r=>({...r,score:r.loss[rule],reason:invalid?'Check limits':
+  r.loss[rule]>cost('loss')?'Accuracy':r.bytes>cost('cap')*1048576?'File size':
+  gpuMode&&r.vram_mib>cost('mem')?'VRAM':gpuMode&&r.energy_mj>cost('energy')?'Energy':''}));
  const valid=scores.filter(r=>!r.reason).sort((a,b)=>a[goal]-b[goal]||a.score-b.score||a.loss.point-b.loss.point||a.id.localeCompare(b.id));
  const win=valid[0];
- el("pick").innerHTML=win?'<strong>'+win.name+'</strong><p>'+valid.length+' of 7 qualify · '+(win.bytes/1048576).toFixed(2)+' MiB · '+win.test_correct+' correct on 153 test photos</p>':'<strong>No eligible model</strong><p>Increase the storage or loss allowance.</p>';
- el('rows').innerHTML=scores.map(r=>'<tr class="'+(r===win?'selected':'')+'"><td>'+r.name+'</td><td>'+(r.bytes/1048576).toFixed(2)+'</td><td>'+r.score.toFixed(2)+'</td><td><span class="track"><b style="width:'+100*r.test_correct/153+'%"></b></span>'+r.test_correct+'</td><td>'+r.p95_ms.toFixed(2)+'</td><td>'+(r===win?'Selected':r.reason||'Fits')+'</td></tr>').join('');
+ const fmt=n=>n.toFixed(2);
+ el('pick').innerHTML=invalid?'<strong>Check limits</strong><p>Enter a nonnegative loss and leave optional limits blank or enter nonnegative values.</p>':
+ win?'<strong>'+win.name+'</strong><p>'+valid.length+' of '+scores.length+' qualify · '+win.test_correct+'/153 correct · '+fmt(win.bytes/1048576)+' MiB file · '+fmt(win.p95_ms)+' ms p95'+(gpuMode?' · '+fmt(win.energy_mj)+' mJ/call · '+fmt(win.vram_mib)+' MiB full peak':'')+'</p>':
+ '<strong>No eligible model</strong><p>Relax a limit or reset the filters.</p>';
+ el('rows').innerHTML=scores.map(r=>'<tr class="'+(r===win?'selected':'')+'"><td>'+r.name+'</td><td>'+fmt(r.bytes/1048576)+'</td><td>'+fmt(r.score)+'</td><td>'+r.test_correct+'</td><td>'+fmt(r.p95_ms)+'</td>'+
+ (gpuMode?'<td>'+fmt(r.p50_ms)+'</td><td>'+fmt(r.energy_mj)+'<span class="meter" style="width:'+100*r.energy_mj/Math.max(...data.map(d=>d.energy_mj))+'%"></span></td><td>'+fmt(r.vram_mib)+'</td><td>'+fmt(r.one)+'</td>':'')+
+ '<td>'+(r===win?'Selected':r.reason||'Fits')+'</td></tr>').join('');
 }
-for(let i of ['rule','goal','loss','cap'])el(i).oninput=draw;
-el('reset').onclick=()=>{el('rule').value='p95';el('goal').value='bytes';el('loss').value=1;el('cap').value='';draw()};draw();
+function reset(){
+ el('rule').value='p95';el('loss').value=1;
+ for(const k of ['cap','mem','energy'])el(k).value='';
+ el('goal').value=gpuMode?'energy_mj':'bytes';draw();
+}
+function switchMode(g){
+ gpuMode=g;
+ el('gpu').setAttribute('aria-pressed',String(g));el('cpu').setAttribute('aria-pressed',String(!g));
+ for(const k of ['memLabel','powerLabel','gpuStory'])el(k).hidden=!g;
+ el('cpuStory').hidden=g;
+ el('goal').innerHTML='<option value="bytes">Smallest file</option><option value="p95_ms">Lowest p95 latency</option>'+(g?'<option value="energy_mj">Lowest energy</option><option value="vram_mib">Lowest full VRAM</option>':'');
+ el('head').innerHTML='<tr>'+['Network','File (MiB)','Loss (pp)','Hits / 153','p95 (ms)',...(g?['Median (ms)','mJ/call','Full (MiB)','One (MiB)']:[]),'Decision'].map(x=>'<th scope="col">'+x+'</th>').join('')+'</tr>';
+ el('method').innerHTML=g?'300 timed calls per model. Energy is the median of three separate board-counter windows. Full and One show peak PyTorch allocations with 233 images resident and one image streamed at a time, respectively. The VRAM limit uses Full. <a href="https://github.com/pratikeyyy/EdgeForge/tree/main/research/rtx3050a">GPU logs ↗</a>':'Four CPU threads · 100 timed calls per model · No CPU energy readings.';
+ reset();
+}
+for(const k of ['rule','goal','loss','cap','mem','energy'])el(k).oninput=draw;
+el('reset').onclick=reset;
+el('gpu').onclick=()=>switchMode(true);el('cpu').onclick=()=>switchMode(false);
+switchMode(location.hash!=='#cpu');
 </script></body></html>
