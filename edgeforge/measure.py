@@ -31,6 +31,8 @@ def measure(path, data, device, iterations, threads):
     if provider not in ort.get_available_providers():
         raise ValueError(f"{provider} unavailable")
     if device == "cuda":
+        if sys.platform == "win32" and hasattr(ort, "preload_dlls"):
+            ort.preload_dlls()
         options.add_session_config_entry("session.disable_cpu_ep_fallback", "1")
     session = ort.InferenceSession(str(path), options, providers=[provider])
     session.disable_fallback()

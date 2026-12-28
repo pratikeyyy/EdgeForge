@@ -70,8 +70,12 @@ def validate(data, shape):
 def convert(source, target, mode, calibration):
     if mode == "fp16":
         from onnxruntime.transformers.float16 import convert_float_to_float16
+        from onnxruntime.transformers.onnx_model import OnnxModel
 
         half = convert_float_to_float16(onnx.load(source), keep_io_types=True)
+        # The converter can append input casts after their consumers.
+        OnnxModel(half).topological_sort()
+        onnx.checker.check_model(half)
         onnx.save(half, target)
         return
     from onnxruntime.quantization import (
