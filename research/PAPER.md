@@ -101,3 +101,38 @@ Full includes 233 resident images and evaluation workspaces. One streams a singl
 ### What the budget changes
 MobileNet FP16 drew the least energy per call but scored 6.25 points of loss at the bootstrap 95th percentile against ResNet FP32. Both MobileNet variants exceeded the one-point limit. ResNet FP16 won all four remaining comparisons for bytes, p95 latency, energy and full peak allocation. ViT FP16 got five more test photos right at 3.61 times the board energy per call.
 ResNet FP16 saved 26.9% in median energy but took 25.9% longer at the median. Its p95 advantage was only 0.24 ms. Energy and latency used separate loops. ViT FP32 energy ranged from 600 to 880 mJ per call across windows. Fixed order, changing clocks and background activity may influence these results. A single session cannot establish a stable ranking.
+---
+# Appendix C. Windows ONNX verification
+### A second runtime on the same laptop
+On 28 December 2026 we evaluated the digit pipeline with ONNX Runtime GPU 1.23.2, ONNX 1.19.1, Python 3.12.10 and PyTorch 2.11.0+cu128 on Windows. The RTX 3050 A Laptop GPU used driver 617.71. The demo used seed 42, with 1,078 training, 359 validation and 360 test digits. Training ran on CPU. Each inference worker required CUDAExecutionProvider and disabled CPU fallback.
+The converter initially placed an input cast after its consumer. We sorted the converted graph topologically and checked each model before inference. All ten graphs passed. Each worker used one thread, 40 warm-up calls and 300 timed batch-one calls. Times include host dispatch and transfers. Rows give correct counts and latency in microseconds.
+### Accuracy and latency by exported graph
+|Graph|Bytes|Val / 359|Test / 360|p50 us|p95 us|
+|---|---:|---:|---:|---:|---:|
+|baseline|203742|349|354|178.4|566.1|
+|baseline-fp16|102506|349|354|205.5|440.19|
+|distilled|18611|345|348|183.8|381.84|
+|distilled-fp16|9926|345|348|217.55|408.92|
+|prune50|69338|346|349|161.4|228.41|
+|prune50-fp16|35299|346|349|284.05|750.54|
+|prune75|26709|342|342|172.35|579.41|
+|prune75-fp16|13974|342|342|218.85|696.17|
+|small|18607|348|349|261.7|622.26|
+|small-fp16|9922|348|349|172.6|514.13|
+### The validation allowance did not transfer
+The size objective selected small-fp16. It retained 348 of 359 validation hits against 349 for the reference, a loss of 0.28 points. On test data it lost five correct answers, or 1.39 points. The valid selection therefore missed the one-point target on the test set. The two compact variants achieved equal test counts. Most storage savings came from the smaller architecture, with FP16 reducing its file by a further 46.7%.
+This run uses the original point rule. It reuses the digit data and does not independently validate the bootstrap rule. The latency comparison covers a single session. The GPU energy and allocation results in Appendix B apply only to the PyTorch photograph task.
+### Reproduction and evidence
+The repository README gives pinned commands. The file research/windows-cuda.json contains the per-graph predictions, timings, provider, hardware details and model checksums. The container check independently runs the CPU demo with networking disabled after the build.
+
+---
+# Appendix D. Energy and latency
+The PDF plots the median and range of the three board-energy windows in Appendix B. The following table gives the observed changes from FP32 to FP16. A negative number indicates a reduction.
+
+|Backbone|Board energy per call|Median latency|
+|---|---:|---:|
+|MobileNetV3-Small|-45.9%|+42.7%|
+|ResNet-18|-26.9%|+25.9%|
+|ViT-B/16|-38.9%|+12.6%|
+
+The measurements come from separate loops in a single session. Rebuild the PDF from the repository root with Python 3.12 and fpdf2 2.8.5 using `python research/build_paper.py`. The figure uses the individual energy trials in the RTX 3050 A archive.
